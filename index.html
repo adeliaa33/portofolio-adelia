@@ -164,7 +164,6 @@
         }
         html.dark #app-canvas {
             background: linear-gradient(160deg, #061332, #0A1F52, #050F2A);
-            border: 1px solid rgba(255, 255, 255, 0.12);
         }
         html.dark .glass-navbar {
             background: linear-gradient(135deg, rgba(16, 43, 108, 0.56), rgba(8, 24, 64, 0.42));
@@ -251,24 +250,24 @@
         }
     </style>
 </head>
-<body class="min-h-screen bg-[#D8E7FA] flex justify-center md:py-6 md:px-6 antialiased selection:bg-navy-900 selection:text-white transition-colors duration-300">
+<body class="min-h-screen bg-[#D8E7FA] flex justify-center md:block antialiased selection:bg-navy-900 selection:text-white transition-colors duration-300">
 
-    <!-- Responsive Canvas: Mobile (460px) -> Desktop (1140px Widescreen Card) -->
-    <div id="app-canvas" class="w-full max-w-[460px] md:max-w-[1140px] min-h-screen md:min-h-[calc(100vh-3rem)] md:rounded-[2rem] relative bg-gradient-to-br from-[#D4E6FC] via-[#EEF5FF] to-[#DCEAFB] shadow-2xl shadow-navy-950/15 pb-28 md:pb-12 overflow-x-hidden">
+    <!-- Responsive Canvas: Mobile (max-w-460px) -> Desktop (Full-Bleed Edge-to-Edge Widescreen) -->
+    <div id="app-canvas" class="w-full max-w-[460px] md:max-w-none min-h-screen relative bg-gradient-to-br from-[#D4E6FC] via-[#EEF5FF] to-[#DCEAFB] shadow-2xl shadow-navy-950/15 md:shadow-none pb-28 md:pb-14 overflow-x-hidden">
 
         <!-- Ambient Glassmorphism Light Orbs (Provide Depth Behind Frosted Surfaces) -->
         <div aria-hidden="true" class="pointer-events-none absolute inset-0 z-0 overflow-hidden">
-            <div class="absolute -top-24 -left-20 w-72 md:w-[440px] h-72 md:h-[440px] rounded-full bg-sky-300/35 dark:bg-blue-500/20 blur-3xl"></div>
-            <div class="absolute top-[28%] -right-24 w-80 md:w-[480px] h-80 md:h-[480px] rounded-full bg-amber-200/35 dark:bg-gold-500/12 blur-3xl"></div>
-            <div class="absolute top-[58%] -left-24 w-72 md:w-[420px] h-72 md:h-[420px] rounded-full bg-blue-300/30 dark:bg-indigo-500/20 blur-3xl"></div>
-            <div class="absolute bottom-10 right-[15%] w-72 md:w-[400px] h-72 md:h-[400px] rounded-full bg-sky-200/40 dark:bg-sky-400/15 blur-3xl"></div>
+            <div class="absolute -top-24 -left-20 w-72 md:w-[540px] h-72 md:h-[540px] rounded-full bg-sky-300/35 dark:bg-blue-500/20 blur-3xl"></div>
+            <div class="absolute top-[28%] -right-24 w-80 md:w-[580px] h-80 md:h-[580px] rounded-full bg-amber-200/35 dark:bg-gold-500/12 blur-3xl"></div>
+            <div class="absolute top-[58%] -left-24 w-72 md:w-[520px] h-72 md:h-[520px] rounded-full bg-blue-300/30 dark:bg-indigo-500/20 blur-3xl"></div>
+            <div class="absolute bottom-10 right-[15%] w-72 md:w-[500px] h-72 md:h-[500px] rounded-full bg-sky-200/40 dark:bg-sky-400/15 blur-3xl"></div>
         </div>
 
         <!-- Ambient Night-Sky Starfield (Visible in Dark Mode across all views) -->
         <div id="dark-starfield" aria-hidden="true" class="opacity-0 transition-opacity duration-500 pointer-events-none absolute inset-0 z-0 overflow-hidden"></div>
 
         <!-- Subtle Admin Mode Status Bar (Visible only after PIN login) -->
-        <div id="admin-status-bar" class="hidden relative z-30 mx-4 md:mx-14 mt-3 px-4 py-2 rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border border-gold-400/60 shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div id="admin-status-bar" class="hidden relative z-30 mx-4 md:max-w-[1140px] md:mx-auto mt-3 px-4 py-2 rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border border-gold-400/60 shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs">
             <div class="flex items-center gap-2">
                 <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
                 <span class="font-bold text-gold-300">ADMIN MODE ACTIVE</span>
@@ -284,14 +283,14 @@
              ========================================================= -->
         <main id="view-home" class="block">
             
-            <!-- 1. HERO SECTION & HEADER -->
-            <section id="home" class="relative pt-4 md:pt-7 pb-14 md:pb-24 px-5 md:px-14 overflow-hidden">
+            <!-- 1. HERO SECTION & HEADER (Full-bleed background across desktop screen) -->
+            <section id="home" class="relative pt-4 md:pt-7 pb-14 md:pb-24 px-5 md:px-10 overflow-hidden">
                 
                 <!-- Background Sky & City Skyline Space -->
                 <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                     <div class="hero-sky-gradient absolute inset-0 bg-gradient-to-br from-[#D5E6FB] via-[#E8F1FD] to-[#C6DDFB]"></div>
                     
-                   <!-- Khusus Ponsel (Mobile) -->
+                    <!-- Khusus Ponsel (Mobile) -->
                     <img 
                         src="assets/bg-header-mobile.jpg" 
                         alt="Corporate Skyline Mobile Background" 
@@ -323,119 +322,124 @@
                         <polygon points="315,125 425,85 425,520 315,520" fill="url(#bldg1)"/>
                     </svg>
 
-                   <div class="hero-left-fade absolute inset-y-0 left-0 w-[55%] md:w-[58%] bg-gradient-to-r from-[#DCEAFB]/65 via-[#E8F1FD]/30 to-transparent"></div>
+                    <div class="hero-left-fade absolute inset-y-0 left-0 w-[55%] md:w-[58%] bg-gradient-to-r from-[#DCEAFB]/65 via-[#E8F1FD]/30 to-transparent"></div>
                 </div>
 
-                <!-- TOP BAR: Mobile (Logo + Theme/Lang Top-Right) & Desktop (Full Glass Navbar) -->
-                <header class="relative z-20 flex items-center justify-between md:glass-navbar md:rounded-full md:px-5 md:py-2.5 mb-6 md:mb-10 transition-all duration-300">
-                    <a href="#home" onclick="switchPage('home')" class="flex items-center gap-2 md:gap-2.5 group focus:outline-none shrink-0">
-                        <div class="w-8 h-7 md:w-10 md:h-9 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                <!-- Centered Content Container inside Full-Bleed Hero -->
+                <div class="relative z-10 w-full md:max-w-[1140px] md:mx-auto">
+                    <!-- TOP BAR: Mobile (Logo + Theme/Lang Top-Right) & Desktop (Full Glass Navbar) -->
+                    <header class="relative z-20 flex items-center justify-between md:glass-navbar md:rounded-full md:px-5 md:py-2.5 mb-6 md:mb-10 transition-all duration-300">
+                        <a href="#home" onclick="switchPage('home')" class="flex items-center gap-2 md:gap-2.5 group focus:outline-none shrink-0">
+                            <div class="w-8 h-7 md:w-10 md:h-9 flex items-center justify-center transition-transform duration-300 group-hover:scale-105">
+                                <img 
+                                    src="assets/logo-a.png" 
+                                    alt="Adelia Logo" 
+                                    onerror="handleLogoFallback(this)"
+                                    class="w-full h-full object-contain drop-shadow-sm"
+                                />
+                            </div>
+                            <span class="font-serif font-bold text-[19px] md:text-[24px] tracking-tight text-navy-900">Adelia</span>
+                        </a>
+
+                        <!-- Desktop Glass Pill Navigation Links (Visible only on md+) -->
+                        <nav aria-label="Desktop Navigation" class="hidden md:flex md:flex-1 md:mx-6 items-center justify-between gap-1 bg-white/45 dark:bg-navy-950/35 p-1.5 rounded-full border border-white/60">
+                            <button onclick="switchPage('home')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-bold bg-navy-900 text-white shadow-sm transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="home" data-i18n="bnav_home">Home</button>
+                            <button onclick="switchPage('about')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="about" data-i18n="bnav_about">About</button>
+                            <button onclick="switchPage('projects')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="projects" data-i18n="bnav_projects">Projects</button>
+                            <button onclick="switchPage('credentials')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="credentials" data-i18n="bnav_credentials">Credentials</button>
+                            <button onclick="switchPage('contact')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="contact" data-i18n="bnav_contact">Contact</button>
+                        </nav>
+
+                        <div class="flex items-center gap-2 md:gap-2.5 shrink-0 ml-auto md:ml-0">
+                            <button onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode" class="theme-toggle-btn w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/75 hover:bg-white/95 border border-white/85 flex items-center justify-center text-navy-900 hover:border-gold-500 shadow-xs transition-all cursor-pointer">
+                                <svg class="icon-moon w-3.5 h-3.5 md:w-4 md:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+                                <svg class="icon-sun hidden w-3.5 h-3.5 md:w-4 md:h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+                            </button>
+                            <div class="flex items-center gap-1.5 md:gap-2 text-[11px] md:text-xs font-bold tracking-wide select-none bg-white/75 px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-full border border-white/85 shadow-xs">
+                                <button onclick="setLanguage('id')" class="lang-btn-id transition-colors duration-200 text-navy-900/55 hover:text-navy-900 cursor-pointer" aria-label="Bahasa Indonesia">
+                                    ID
+                                </button>
+                                <span class="w-[1.5px] h-3 bg-gold-500 rounded-full"></span>
+                                <button onclick="setLanguage('en')" class="lang-btn-en transition-colors duration-200 text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 cursor-pointer" aria-label="English">
+                                    EN
+                                </button>
+                            </div>
+                        </div>
+                    </header>
+
+                    <!-- HERO MAIN CONTENT -->
+                    <div class="relative z-10 min-h-[305px] md:min-h-[430px] flex items-center">
+                        <div class="w-[54%] md:w-[54%] relative z-20 space-y-2 md:space-y-4">
+                            <div class="flex items-center gap-2 md:gap-3">
+                                <p data-i18n="hero_welcome" class="font-serif font-semibold text-xs md:text-lg text-navy-900 whitespace-nowrap">
+                                    Welcome to My Portfolio
+                                </p>
+                                <span class="h-[1.5px] w-10 md:w-20 bg-gold-500/85 rounded-full"></span>
+                            </div>
+
+                            <h1 class="font-serif font-bold text-[42px] md:text-7xl leading-[1.02] tracking-tight text-navy-900">
+                                Adelia
+                            </h1>
+
+                            <p data-i18n="hero_roles" class="font-serif font-semibold text-[12px] md:text-xl leading-snug text-navy-900">
+                                Accounting | Tax | Finance |<br>
+                                Asset Management
+                            </p>
+
+                            <blockquote data-i18n="hero_quote" class="font-serif italic font-medium text-[11px] md:text-base leading-[1.45] text-navy-900/90 pt-0.5 md:max-w-lg">
+                                “Turning Numbers<br>
+                                into Strategic Value<br>
+                                for a Sustainable Future.”
+                            </blockquote>
+
+                            <div class="flex flex-col sm:flex-row gap-2 md:gap-3.5 pt-2 md:pt-3 w-[178px] sm:w-auto">
+                                <button onclick="openModal('cv')" class="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-3 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 hover:from-navy-900 hover:to-navy-700 text-white font-semibold text-[11.5px] md:text-sm px-4 md:px-6 py-2.5 md:py-3.5 rounded-full shadow-md shadow-navy-900/25 transition-all duration-300 cursor-pointer">
+                                    <span data-i18n="btn_download_cv">Download CV</span>
+                                    <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-gold-400 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                                        <polyline points="7 10 12 15 17 10"/>
+                                        <line x1="12" y1="15" x2="12" y2="3"/>
+                                    </svg>
+                                </button>
+
+                                <a href="#journey" class="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2.5 bg-white/80 hover:bg-white text-navy-900 font-semibold text-[11.5px] md:text-sm px-4 md:px-6 py-2 md:py-3.5 rounded-full border border-navy-900/45 hover:border-navy-900 shadow-sm transition-all duration-300">
+                                    <span data-i18n="btn_explore">Explore My Journey</span>
+                                    <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-navy-900 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                                        <polyline points="9 18 15 12 9 6"/>
+                                    </svg>
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="absolute -right-6 md:right-2 -bottom-14 md:-bottom-24 w-[53%] md:w-[44%] h-[325px] md:h-[490px] flex items-end justify-end pointer-events-none z-10">
                             <img 
-                                src="assets/logo-a.png" 
-                                alt="Adelia Logo" 
-                                onerror="handleLogoFallback(this)"
-                                class="w-full h-full object-contain drop-shadow-sm"
+                                src="assets/foto-adelia.png" 
+                                alt="Adelia - Accounting & Finance Portrait"
+                                onerror="this.onerror=null; this.src='https://placehold.co/450x550/0A2259/FFFFFF?text=foto-adelia.png';"
+                                class="w-full h-full object-contain object-bottom drop-shadow-[0_10px_20px_rgba(10,34,89,0.22)] select-none"
                             />
                         </div>
-                        <span class="font-serif font-bold text-[19px] md:text-[24px] tracking-tight text-navy-900">Adelia</span>
-                    </a>
-
-                    <!-- Desktop Glass Pill Navigation Links (Visible only on md+) -->
-                    <nav aria-label="Desktop Navigation" class="hidden md:flex md:flex-1 md:mx-6 items-center justify-between gap-1 bg-white/45 dark:bg-navy-950/35 p-1.5 rounded-full border border-white/60">
-                        <button onclick="switchPage('home')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-bold bg-navy-900 text-white shadow-sm transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="home" data-i18n="bnav_home">Home</button>
-                        <button onclick="switchPage('about')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="about" data-i18n="bnav_about">About</button>
-                        <button onclick="switchPage('projects')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="projects" data-i18n="bnav_projects">Projects</button>
-                        <button onclick="switchPage('credentials')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="credentials" data-i18n="bnav_credentials">Credentials</button>
-                        <button onclick="switchPage('contact')" class="desktop-nav-btn flex-1 py-2 px-4 rounded-full text-[13px] font-semibold text-navy-900/75 hover:text-navy-900 hover:bg-white/60 transition-all duration-200 cursor-pointer text-center whitespace-nowrap" data-page="contact" data-i18n="bnav_contact">Contact</button>
-                    </nav>
-
-                    <div class="flex items-center gap-2 md:gap-2.5 shrink-0 ml-auto md:ml-0">
-                        <button onclick="toggleTheme()" aria-label="Toggle Dark/Light Mode" class="theme-toggle-btn w-8 h-8 md:w-9 md:h-9 rounded-full bg-white/75 hover:bg-white/95 border border-white/85 flex items-center justify-center text-navy-900 hover:border-gold-500 shadow-xs transition-all cursor-pointer">
-                            <svg class="icon-moon w-3.5 h-3.5 md:w-4 md:h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-                            <svg class="icon-sun hidden w-3.5 h-3.5 md:w-4 md:h-4 text-gold-400" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-                        </button>
-                        <div class="flex items-center gap-1.5 md:gap-2 text-[11px] md:text-xs font-bold tracking-wide select-none bg-white/75 px-2.5 py-1.5 md:px-3.5 md:py-2 rounded-full border border-white/85 shadow-xs">
-                            <button onclick="setLanguage('id')" class="lang-btn-id transition-colors duration-200 text-navy-900/55 hover:text-navy-900 cursor-pointer" aria-label="Bahasa Indonesia">
-                                ID
-                            </button>
-                            <span class="w-[1.5px] h-3 bg-gold-500 rounded-full"></span>
-                            <button onclick="setLanguage('en')" class="lang-btn-en transition-colors duration-200 text-navy-900 underline decoration-gold-500 decoration-2 underline-offset-4 cursor-pointer" aria-label="English">
-                                EN
-                            </button>
-                        </div>
-                    </div>
-                </header>
-
-                <!-- HERO MAIN CONTENT -->
-                <div class="relative z-10 min-h-[305px] md:min-h-[430px] flex items-center">
-                    <div class="w-[54%] md:w-[54%] relative z-20 space-y-2 md:space-y-4">
-                        <div class="flex items-center gap-2 md:gap-3">
-                            <p data-i18n="hero_welcome" class="font-serif font-semibold text-xs md:text-lg text-navy-900 whitespace-nowrap">
-                                Welcome to My Portfolio
-                            </p>
-                            <span class="h-[1.5px] w-10 md:w-20 bg-gold-500/85 rounded-full"></span>
-                        </div>
-
-                        <h1 class="font-serif font-bold text-[42px] md:text-7xl leading-[1.02] tracking-tight text-navy-900">
-                            Adelia
-                        </h1>
-
-                        <p data-i18n="hero_roles" class="font-serif font-semibold text-[12px] md:text-xl leading-snug text-navy-900">
-                            Accounting | Tax | Finance |<br>
-                            Asset Management
-                        </p>
-
-                        <blockquote data-i18n="hero_quote" class="font-serif italic font-medium text-[11px] md:text-base leading-[1.45] text-navy-900/90 pt-0.5 md:max-w-lg">
-                            “Turning Numbers<br>
-                            into Strategic Value<br>
-                            for a Sustainable Future.”
-                        </blockquote>
-
-                        <div class="flex flex-col sm:flex-row gap-2 md:gap-3.5 pt-2 md:pt-3 w-[178px] sm:w-auto">
-                            <button onclick="openModal('cv')" class="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-3 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 hover:from-navy-900 hover:to-navy-700 text-white font-semibold text-[11.5px] md:text-sm px-4 md:px-6 py-2.5 md:py-3.5 rounded-full shadow-md shadow-navy-900/25 transition-all duration-300 cursor-pointer">
-                                <span data-i18n="btn_download_cv">Download CV</span>
-                                <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-gold-400 transition-transform duration-300 group-hover:translate-y-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
-                                    <polyline points="7 10 12 15 17 10"/>
-                                    <line x1="12" y1="15" x2="12" y2="3"/>
-                                </svg>
-                            </button>
-
-                            <a href="#journey" class="group w-full sm:w-auto inline-flex items-center justify-between sm:justify-center gap-2.5 bg-white/80 hover:bg-white text-navy-900 font-semibold text-[11.5px] md:text-sm px-4 md:px-6 py-2 md:py-3.5 rounded-full border border-navy-900/45 hover:border-navy-900 shadow-sm transition-all duration-300">
-                                <span data-i18n="btn_explore">Explore My Journey</span>
-                                <svg class="w-3.5 h-3.5 md:w-4 md:h-4 text-navy-900 transition-transform duration-300 group-hover:translate-x-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                                    <polyline points="9 18 15 12 9 6"/>
-                                </svg>
-                            </a>
-                        </div>
-                    </div>
-
-                    <div class="absolute -right-6 md:right-4 -bottom-12 md:-bottom-20 w-[53%] md:w-[44%] h-[325px] md:h-[490px] flex items-end justify-end pointer-events-none z-10">
-                        <img 
-                            src="assets/foto-adelia.png" 
-                            alt="Adelia - Accounting & Finance Portrait"
-                            onerror="this.onerror=null; this.src='https://placehold.co/450x550/0A2259/FFFFFF?text=foto-adelia.png';"
-                            class="w-full h-full object-contain object-bottom drop-shadow-[0_10px_20px_rgba(10,34,89,0.22)] select-none"
-                        />
                     </div>
                 </div>
             </section>
 
             <!-- 2. QUICK DOMAIN NAVIGATION -->
-            <div class="relative z-20 -mt-7 md:-mt-10 px-3 md:px-14">
-                <nav aria-label="Domain Navigation" class="glass-panel rounded-2xl md:rounded-full py-2.5 md:py-3.5 px-1 md:px-6">
-                    <div class="grid grid-cols-4 divide-x divide-gold-500/45 text-center items-center">
-                        <a href="#skills" onclick="highlightSkill('accounting')" data-i18n="nav_accounting" class="text-[11px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 truncate">Accounting</a>
-                        <a href="#skills" onclick="highlightSkill('tax')" data-i18n="nav_tax" class="text-[11px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 truncate">Tax</a>
-                        <a href="#skills" onclick="highlightSkill('finance')" data-i18n="nav_finance" class="text-[11px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 truncate">Finance</a>
-                        <a href="#skills" onclick="highlightSkill('asset')" data-i18n="nav_asset" class="text-[10.5px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 leading-tight">Asset Management</a>
-                    </div>
-                </nav>
+            <div class="relative z-20 -mt-7 md:-mt-10 px-3 md:px-10">
+                <div class="w-full md:max-w-[1140px] md:mx-auto">
+                    <nav aria-label="Domain Navigation" class="glass-panel rounded-2xl md:rounded-full py-2.5 md:py-3.5 px-1 md:px-6">
+                        <div class="grid grid-cols-4 divide-x divide-gold-500/45 text-center items-center">
+                            <a href="#skills" onclick="highlightSkill('accounting')" data-i18n="nav_accounting" class="text-[11px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 truncate">Accounting</a>
+                            <a href="#skills" onclick="highlightSkill('tax')" data-i18n="nav_tax" class="text-[11px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 truncate">Tax</a>
+                            <a href="#skills" onclick="highlightSkill('finance')" data-i18n="nav_finance" class="text-[11px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 truncate">Finance</a>
+                            <a href="#skills" onclick="highlightSkill('asset')" data-i18n="nav_asset" class="text-[10.5px] md:text-sm font-bold text-navy-900 hover:text-gold-600 transition-colors px-1 py-0.5 leading-tight">Asset Management</a>
+                        </div>
+                    </nav>
+                </div>
             </div>
 
             <!-- 3. ABOUT ME SUMMARY -->
-            <section id="about" class="px-5 md:px-14 pt-6 md:pt-12 pb-2">
-                <div class="grid grid-cols-12 items-center gap-3 md:gap-10">
+            <section id="about" class="px-5 md:px-10 pt-6 md:pt-12 pb-2">
+                <div class="w-full md:max-w-[1140px] md:mx-auto grid grid-cols-12 items-center gap-3 md:gap-10">
                     <div class="col-span-7 md:col-span-8 space-y-2 md:space-y-3.5">
                         <div class="flex items-center gap-2 md:gap-3">
                             <span class="w-5 md:w-10 h-[2px] bg-gold-500 rounded-full"></span>
@@ -479,81 +483,83 @@
             </section>
 
             <!-- 4. SKILLS & FOCUS AREAS -->
-            <section id="skills" class="px-4 md:px-14 pt-5 md:pt-10 pb-2">
-                <div class="flex items-center gap-3 mb-3.5 md:mb-6">
-                    <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold-500/50 to-gold-500"></span>
-                    <h2 data-i18n="skills_heading" class="font-serif font-bold text-[19px] md:text-2xl text-navy-900 whitespace-nowrap">Skills &amp; Focus Areas</h2>
-                    <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-gold-500/50 to-gold-500"></span>
-                </div>
-
-                <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-5">
-                    <div id="card-accounting" onclick="openSkillDetail('accounting')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
-                        <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
-                            <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
-                                <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <rect x="4" y="2" width="16" height="20" rx="2"/>
-                                    <line x1="8" y1="6" x2="16" y2="6"/>
-                                    <line x1="8" y1="10" x2="10" y2="10"/>
-                                    <line x1="14" y1="10" x2="16" y2="10"/>
-                                    <line x1="8" y1="14" x2="10" y2="14"/>
-                                    <line x1="14" y1="14" x2="16" y2="14"/>
-                                    <line x1="8" y1="18" x2="16" y2="18"/>
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <h3 data-i18n="skill_acc_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Accounting</h3>
-                                <p data-i18n="skill_acc_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Financial Reporting &amp; Analysis</p>
-                            </div>
-                        </div>
+            <section id="skills" class="px-4 md:px-10 pt-5 md:pt-10 pb-2">
+                <div class="w-full md:max-w-[1140px] md:mx-auto">
+                    <div class="flex items-center gap-3 mb-3.5 md:mb-6">
+                        <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent via-gold-500/50 to-gold-500"></span>
+                        <h2 data-i18n="skills_heading" class="font-serif font-bold text-[19px] md:text-2xl text-navy-900 whitespace-nowrap">Skills &amp; Focus Areas</h2>
+                        <span class="h-[1px] flex-1 bg-gradient-to-l from-transparent via-gold-500/50 to-gold-500"></span>
                     </div>
 
-                    <div id="card-tax" onclick="openSkillDetail('tax')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
-                        <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
-                            <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
-                                <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-                                    <polyline points="14 2 14 8 20 8"/>
-                                    <line x1="9" y1="15" x2="15" y2="9"/>
-                                    <circle cx="9.5" cy="9.5" r="1" fill="currentColor"/>
-                                    <circle cx="14.5" cy="14.5" r="1" fill="currentColor"/>
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <h3 data-i18n="skill_tax_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Tax</h3>
-                                <p data-i18n="skill_tax_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Tax Compliance &amp; Strategy</p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div id="card-finance" onclick="openSkillDetail('finance')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
-                        <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
-                            <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
-                                <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <line x1="6" y1="20" x2="6" y2="14"/>
-                                    <line x1="12" y1="20" x2="12" y2="10"/>
-                                    <line x1="18" y1="20" x2="18" y2="6"/>
-                                    <polyline points="4 11 10 7 14 9 20 3"/>
-                                    <polyline points="16 3 20 3 20 7"/>
-                                </svg>
-                            </div>
-                            <div class="min-w-0">
-                                <h3 data-i18n="skill_fin_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Finance</h3>
-                                <p data-i18n="skill_fin_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Financial Planning &amp; Analysis</p>
+                    <div class="grid grid-cols-2 md:grid-cols-4 gap-2.5 md:gap-5">
+                        <div id="card-accounting" onclick="openSkillDetail('accounting')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
+                                <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <rect x="4" y="2" width="16" height="20" rx="2"/>
+                                        <line x1="8" y1="6" x2="16" y2="6"/>
+                                        <line x1="8" y1="10" x2="10" y2="10"/>
+                                        <line x1="14" y1="10" x2="16" y2="10"/>
+                                        <line x1="8" y1="14" x2="10" y2="14"/>
+                                        <line x1="14" y1="14" x2="16" y2="14"/>
+                                        <line x1="8" y1="18" x2="16" y2="18"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 data-i18n="skill_acc_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Accounting</h3>
+                                    <p data-i18n="skill_acc_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Financial Reporting &amp; Analysis</p>
+                                </div>
                             </div>
                         </div>
-                    </div>
 
-                    <div id="card-asset" onclick="openSkillDetail('asset')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
-                        <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
-                            <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
-                                <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
-                                    <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
-                                    <path d="M22 12A10 10 0 0 0 12 2v10z"/>
-                                </svg>
+                        <div id="card-tax" onclick="openSkillDetail('tax')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
+                                <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                        <polyline points="14 2 14 8 20 8"/>
+                                        <line x1="9" y1="15" x2="15" y2="9"/>
+                                        <circle cx="9.5" cy="9.5" r="1" fill="currentColor"/>
+                                        <circle cx="14.5" cy="14.5" r="1" fill="currentColor"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 data-i18n="skill_tax_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Tax</h3>
+                                    <p data-i18n="skill_tax_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Tax Compliance &amp; Strategy</p>
+                                </div>
                             </div>
-                            <div class="min-w-0">
-                                <h3 data-i18n="skill_ast_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Asset Management</h3>
-                                <p data-i18n="skill_ast_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Asset Portfolio &amp; Optimization</p>
+                        </div>
+
+                        <div id="card-finance" onclick="openSkillDetail('finance')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
+                                <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <line x1="6" y1="20" x2="6" y2="14"/>
+                                        <line x1="12" y1="20" x2="12" y2="10"/>
+                                        <line x1="18" y1="20" x2="18" y2="6"/>
+                                        <polyline points="4 11 10 7 14 9 20 3"/>
+                                        <polyline points="16 3 20 3 20 7"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 data-i18n="skill_fin_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Finance</h3>
+                                    <p data-i18n="skill_fin_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Financial Planning &amp; Analysis</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="card-asset" onclick="openSkillDetail('asset')" class="group glass-card hover:bg-white/95 rounded-2xl p-3 md:p-5 hover:border-gold-500/70 transition-all duration-300 cursor-pointer">
+                            <div class="flex items-center gap-2.5 md:flex-col md:items-start md:gap-3">
+                                <div class="w-9 h-9 md:w-12 md:h-12 rounded-xl bg-blue-50/90 border border-blue-100 flex items-center justify-center shrink-0 text-navy-900 group-hover:bg-navy-900 group-hover:text-gold-400 transition-colors">
+                                    <svg class="w-5 h-5 md:w-6 md:h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83"/>
+                                        <path d="M22 12A10 10 0 0 0 12 2v10z"/>
+                                    </svg>
+                                </div>
+                                <div class="min-w-0">
+                                    <h3 data-i18n="skill_ast_title" class="font-serif font-bold text-xs md:text-base text-navy-900 truncate">Asset Management</h3>
+                                    <p data-i18n="skill_ast_sub" class="text-[10px] md:text-xs text-navy-900/75 leading-tight mt-0.5">Asset Portfolio &amp; Optimization</p>
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -561,55 +567,57 @@
             </section>
 
             <!-- 5. MY JOURNEY IN NUMBERS (6-KPI INTERACTIVE BANNER) -->
-            <section id="journey" class="px-4 md:px-14 pt-4 md:pt-8 pb-6 md:pb-8">
-                <div class="relative rounded-3xl overflow-hidden shadow-xl shadow-navy-950/20 border border-white/25 backdrop-blur-xl">
-                    <div class="absolute inset-0 bg-gradient-to-br from-[#071A45]/90 via-[#0B2663]/85 to-[#133A8A]/90"></div>
-                    <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="none">
-                        <path d="M0,130 C110,90 250,150 400,85 L400,180 L0,180 Z" fill="#60A5FA"/>
-                        <path d="M0,150 C140,125 270,165 400,115 L400,180 L0,180 Z" fill="#93C5FD"/>
-                    </svg>
+            <section id="journey" class="px-4 md:px-10 pt-4 md:pt-8 pb-6 md:pb-8">
+                <div class="w-full md:max-w-[1140px] md:mx-auto">
+                    <div class="relative rounded-3xl overflow-hidden shadow-xl shadow-navy-950/20 border border-white/25 backdrop-blur-xl">
+                        <div class="absolute inset-0 bg-gradient-to-br from-[#071A45]/90 via-[#0B2663]/85 to-[#133A8A]/90"></div>
+                        <svg class="absolute inset-0 w-full h-full opacity-20 pointer-events-none" viewBox="0 0 400 180" preserveAspectRatio="none">
+                            <path d="M0,130 C110,90 250,150 400,85 L400,180 L0,180 Z" fill="#60A5FA"/>
+                            <path d="M0,150 C140,125 270,165 400,115 L400,180 L0,180 Z" fill="#93C5FD"/>
+                        </svg>
 
-                    <div class="relative z-10 px-4 md:px-10 py-4 md:py-7 text-center">
-                        <div class="flex items-center justify-center gap-3 mb-3 md:mb-5">
-                            <span class="h-[1px] w-10 md:w-20 bg-gradient-to-r from-transparent to-gold-400"></span>
-                            <h2 data-i18n="journey_heading" class="font-serif font-bold text-[15px] md:text-xl text-white tracking-wide">My Journey in Numbers</h2>
-                            <span class="h-[1px] w-10 md:w-20 bg-gradient-to-l from-transparent to-gold-400"></span>
-                        </div>
+                        <div class="relative z-10 px-4 md:px-10 py-4 md:py-7 text-center">
+                            <div class="flex items-center justify-center gap-3 mb-3 md:mb-5">
+                                <span class="h-[1px] w-10 md:w-20 bg-gradient-to-r from-transparent to-gold-400"></span>
+                                <h2 data-i18n="journey_heading" class="font-serif font-bold text-[15px] md:text-xl text-white tracking-wide">My Journey in Numbers</h2>
+                                <span class="h-[1px] w-10 md:w-20 bg-gradient-to-l from-transparent to-gold-400"></span>
+                            </div>
 
-                        <div class="grid grid-cols-3 divide-x divide-gold-400/35 items-center py-1">
-                            <button onclick="switchPage('projects')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div id="kpi-val-projects" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">3+</div>
-                                <div data-i18n="stat_projects" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Projects</div>
-                            </button>
+                            <div class="grid grid-cols-3 divide-x divide-gold-400/35 items-center py-1">
+                                <button onclick="switchPage('projects')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
+                                    <div id="kpi-val-projects" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">3+</div>
+                                    <div data-i18n="stat_projects" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Projects</div>
+                                </button>
 
-                            <button onclick="switchPage('credentials')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div id="kpi-val-certifications" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">5+</div>
-                                <div data-i18n="stat_certifications" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Certifications</div>
-                            </button>
+                                <button onclick="switchPage('credentials')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
+                                    <div id="kpi-val-certifications" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">5+</div>
+                                    <div data-i18n="stat_certifications" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Certifications</div>
+                                </button>
 
-                            <button onclick="switchPage('about')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div id="kpi-val-organizations" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
-                                <div data-i18n="stat_organizations" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Organizations</div>
-                            </button>
-                        </div>
+                                <button onclick="switchPage('about')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
+                                    <div id="kpi-val-organizations" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
+                                    <div data-i18n="stat_organizations" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Organizations</div>
+                                </button>
+                            </div>
 
-                        <div class="my-2 md:my-3 h-[1px] bg-gradient-to-r from-transparent via-gold-400/35 to-transparent"></div>
+                            <div class="my-2 md:my-3 h-[1px] bg-gradient-to-r from-transparent via-gold-400/35 to-transparent"></div>
 
-                        <div class="grid grid-cols-3 divide-x divide-gold-400/35 items-center py-1">
-                            <button onclick="navigateToSection('about', 'about-internship-card')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div id="kpi-val-internships" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
-                                <div data-i18n="stat_internships" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Internships</div>
-                            </button>
+                            <div class="grid grid-cols-3 divide-x divide-gold-400/35 items-center py-1">
+                                <button onclick="navigateToSection('about', 'about-internship-card')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
+                                    <div id="kpi-val-internships" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
+                                    <div data-i18n="stat_internships" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Internships</div>
+                                </button>
 
-                            <button onclick="navigateToSection('projects', 'projects-works-section')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div id="kpi-val-publications" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">6+</div>
-                                <div data-i18n="stat_publications" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Publications</div>
-                            </button>
+                                <button onclick="navigateToSection('projects', 'projects-works-section')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
+                                    <div id="kpi-val-publications" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">6+</div>
+                                    <div data-i18n="stat_publications" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Publications</div>
+                                </button>
 
-                            <button onclick="navigateToSection('projects', 'projects-pkm-section')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div id="kpi-val-community" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
-                                <div data-i18n="stat_community" class="text-[10.5px] md:text-sm font-medium text-white/95 mt-1 leading-tight">Community Programs</div>
-                            </button>
+                                <button onclick="navigateToSection('projects', 'projects-pkm-section')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
+                                    <div id="kpi-val-community" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
+                                    <div data-i18n="stat_community" class="text-[10.5px] md:text-sm font-medium text-white/95 mt-1 leading-tight">Community Programs</div>
+                                </button>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -632,7 +640,7 @@
                 <path d="M260,52 L112,180 L128,180 L260,66 Z" fill="#E5A93B"/>
             </svg>
 
-            <div class="relative z-10 pt-4 md:pt-7 pb-6 md:pb-10 px-4 md:px-14 space-y-3.5 md:space-y-6">
+            <div class="relative z-10 w-full md:max-w-[1140px] md:mx-auto pt-4 md:pt-7 pb-6 md:pb-10 px-4 md:px-10 space-y-3.5 md:space-y-6">
 
                 <!-- Top Bar: Mobile (Theme/Lang Top-Right Only) & Desktop (Full Glass Navbar) -->
                 <header class="flex items-center justify-end md:justify-between md:glass-navbar md:rounded-full md:px-5 md:py-2.5 gap-2 transition-all duration-300">
@@ -1088,7 +1096,7 @@
                 <path d="M0,132 C22,115 30,92 26,70 C34,95 26,125 0,148 Z" fill="#E5A93B"/>
             </svg>
 
-            <div class="relative z-10 pt-4 md:pt-7 pb-4 md:pb-8 px-4 md:px-14 space-y-4 md:space-y-8">
+            <div class="relative z-10 w-full md:max-w-[1140px] md:mx-auto pt-4 md:pt-7 pb-4 md:pb-8 px-4 md:px-10 space-y-4 md:space-y-8">
 
                 <!-- Top Bar: Mobile (Theme/Lang Top-Right Only) & Desktop (Full Glass Navbar) -->
                 <header class="flex items-center justify-end md:justify-between md:glass-navbar md:rounded-full md:px-5 md:py-2.5 gap-2 transition-all duration-300">
@@ -1485,7 +1493,7 @@
                 <path d="M0,34 C40,28 78,14 108,0 L128,0 C94,20 48,40 0,48 Z" fill="#E5A93B"/>
             </svg>
 
-            <div class="relative z-10 pt-4 md:pt-7 pb-4 md:pb-8 px-4 md:px-14 space-y-3.5 md:space-y-6">
+            <div class="relative z-10 w-full md:max-w-[1140px] md:mx-auto pt-4 md:pt-7 pb-4 md:pb-8 px-4 md:px-10 space-y-3.5 md:space-y-6">
 
                 <!-- Top Bar: Mobile (Theme/Lang Top-Right Only) & Desktop (Full Glass Navbar) -->
                 <header class="flex items-center justify-end md:justify-between md:glass-navbar md:rounded-full md:px-5 md:py-2.5 gap-2 transition-all duration-300">
@@ -1728,7 +1736,7 @@
                 <path d="M0,34 C40,28 78,14 108,0 L128,0 C94,20 48,40 0,48 Z" fill="#E5A93B"/>
             </svg>
 
-            <div class="relative z-10 pt-4 md:pt-7 pb-4 md:pb-8 px-4 md:px-14 space-y-3.5 md:space-y-6">
+            <div class="relative z-10 w-full md:max-w-[1140px] md:mx-auto pt-4 md:pt-7 pb-4 md:pb-8 px-4 md:px-10 space-y-3.5 md:space-y-6">
 
                 <!-- Top Bar: Mobile (Theme/Lang Top-Right Only) & Desktop (Full Glass Navbar) -->
                 <header class="flex items-center justify-end md:justify-between md:glass-navbar md:rounded-full md:px-5 md:py-2.5 gap-2 transition-all duration-300">
@@ -2446,9 +2454,6 @@
             ]
         };
 
-        /**
-         * Normalizes Google Drive share URLs into direct image URLs.
-         */
         function normalizeMediaUrl(url) {
             if (!url) return '';
             var trimmed = String(url).trim();
@@ -2817,17 +2822,10 @@
             }, 3400);
         }
 
-        /**
-         * Anti-spam handler for the Contact form:
-         * 1. Silent honeypot check for bots
-         * 2. 60-second cooldown rate limit
-         * 3. Basic link count and spam keyword filter
-         */
         function handleContactPageSubmit(e) {
             e.preventDefault();
             var form = e.target;
 
-            // 1. Honeypot bot check
             var hp = form.querySelector('input[name="website_url"]');
             if (hp && hp.value.trim() !== '') {
                 showToast(currentLang === 'en' ? 'Your message has been sent successfully!' : 'Pesan berhasil dikirim ke email!');
@@ -2835,7 +2833,6 @@
                 return;
             }
 
-            // 2. Cooldown check (60 seconds)
             var lastTs = 0;
             try { lastTs = parseInt(localStorage.getItem('adelia_contact_ts') || '0', 10); } catch (err) {}
             var waitSec = Math.ceil((60000 - (Date.now() - lastTs)) / 1000);
@@ -2854,7 +2851,6 @@
             var email = document.getElementById('contact-email').value.trim();
             var message = document.getElementById('contact-message').value.trim();
 
-            // 3. Basic spam link/keyword filter
             var lowerMsg = message.toLowerCase();
             var links = lowerMsg.match(/https?:\/\/|www\./g) || [];
             var blocked = ['slot gacor', 'judi', 'casino', 'viagra', 'pinjol ilegal'];
