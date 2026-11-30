@@ -54,15 +54,23 @@
                 imgEl.style.display = 'none';
             }
         }
+
+        function handleImgFallback(imgEl, label) {
+            if (!imgEl || imgEl.getAttribute('data-fallback-applied')) return;
+            imgEl.setAttribute('data-fallback-applied', '1');
+            imgEl.onerror = null;
+            var safeText = encodeURIComponent(label || 'Documentation');
+            imgEl.src = 'https://placehold.co/240x160/0A2259/FFFFFF?text=' + safeText;
+        }
     </script>
 
     <style>
         /* Executive Glassmorphism Design System (Tuned for Corporate Skyline Backdrop) */
         .glass-navbar {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.52), rgba(255, 255, 255, 0.28));
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.56), rgba(255, 255, 255, 0.30));
             backdrop-filter: blur(22px) saturate(190%);
             -webkit-backdrop-filter: blur(22px) saturate(190%);
-            border: 1px solid rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.74);
             box-shadow:
                 0 12px 36px -8px rgba(10, 34, 89, 0.14),
                 inset 0 1px 1px rgba(255, 255, 255, 0.92),
@@ -70,20 +78,20 @@
         }
 
         .glass-panel {
-            background: linear-gradient(135deg, rgba(255, 255, 255, 0.65), rgba(255, 255, 255, 0.38));
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.68), rgba(255, 255, 255, 0.40));
             backdrop-filter: blur(20px) saturate(175%);
             -webkit-backdrop-filter: blur(20px) saturate(175%);
-            border: 1px solid rgba(255, 255, 255, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.82);
             box-shadow:
                 0 14px 34px -8px rgba(10, 34, 89, 0.11),
                 inset 0 1px 1px rgba(255, 255, 255, 0.95);
         }
 
         .glass-card {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.58), rgba(255, 255, 255, 0.32));
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.62), rgba(255, 255, 255, 0.34));
             backdrop-filter: blur(18px) saturate(170%);
             -webkit-backdrop-filter: blur(18px) saturate(170%);
-            border: 1px solid rgba(255, 255, 255, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.74);
             box-shadow:
                 0 10px 30px -6px rgba(10, 34, 89, 0.09),
                 inset 0 1px 1px rgba(255, 255, 255, 0.92),
@@ -91,22 +99,22 @@
         }
 
         .glass-subcard {
-            background: linear-gradient(145deg, rgba(255, 255, 255, 0.48), rgba(241, 245, 249, 0.26));
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.52), rgba(241, 245, 249, 0.28));
             backdrop-filter: blur(12px) saturate(155%);
             -webkit-backdrop-filter: blur(12px) saturate(155%);
-            border: 1px solid rgba(255, 255, 255, 0.65);
+            border: 1px solid rgba(255, 255, 255, 0.68);
             box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
         }
 
         .glass-input {
-            background: rgba(255, 255, 255, 0.45);
+            background: rgba(255, 255, 255, 0.55);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.75);
+            border: 1px solid rgba(255, 255, 255, 0.8);
             box-shadow: inset 0 1px 2px rgba(10, 34, 89, 0.04);
         }
         .glass-input:focus {
-            background: rgba(255, 255, 255, 0.78);
+            background: rgba(255, 255, 255, 0.85);
         }
 
         @keyframes twinkle {
@@ -258,6 +266,18 @@
 
         <!-- Ambient Night-Sky Starfield (Visible in Dark Mode across all views) -->
         <div id="dark-starfield" aria-hidden="true" class="opacity-0 transition-opacity duration-500 pointer-events-none absolute inset-0 z-0 overflow-hidden"></div>
+
+        <!-- Subtle Admin Mode Status Bar (Visible only after PIN login) -->
+        <div id="admin-status-bar" class="hidden relative z-30 mx-4 md:mx-14 mt-3 px-4 py-2 rounded-2xl bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white border border-gold-400/60 shadow-lg flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-gold-400 animate-pulse"></span>
+                <span class="font-bold text-gold-300">ADMIN MODE ACTIVE</span>
+                <span class="text-blue-100/80 hidden sm:inline">• Klik tombol "+ Tambah" pada tiap bagian untuk menambah data baru.</span>
+            </div>
+            <button type="button" onclick="logoutAdminMode()" class="px-3 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white font-semibold text-[11px] transition-colors cursor-pointer">
+                Keluar Admin
+            </button>
+        </div>
 
         <!-- =========================================================
              VIEW 1: HOME PAGE
@@ -549,17 +569,17 @@
 
                         <div class="grid grid-cols-3 divide-x divide-gold-400/35 items-center py-1">
                             <button onclick="switchPage('projects')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">3+</div>
+                                <div id="kpi-val-projects" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">3+</div>
                                 <div data-i18n="stat_projects" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Projects</div>
                             </button>
 
                             <button onclick="switchPage('credentials')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">5+</div>
+                                <div id="kpi-val-certifications" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">5+</div>
                                 <div data-i18n="stat_certifications" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Certifications</div>
                             </button>
 
                             <button onclick="switchPage('about')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
+                                <div id="kpi-val-organizations" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
                                 <div data-i18n="stat_organizations" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Organizations</div>
                             </button>
                         </div>
@@ -568,17 +588,17 @@
 
                         <div class="grid grid-cols-3 divide-x divide-gold-400/35 items-center py-1">
                             <button onclick="navigateToSection('about', 'about-internship-card')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
+                                <div id="kpi-val-internships" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
                                 <div data-i18n="stat_internships" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Internships</div>
                             </button>
 
                             <button onclick="navigateToSection('projects', 'projects-works-section')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">6+</div>
+                                <div id="kpi-val-publications" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">6+</div>
                                 <div data-i18n="stat_publications" class="text-[11px] md:text-sm font-medium text-white/95 mt-1">Publications</div>
                             </button>
 
                             <button onclick="navigateToSection('projects', 'projects-pkm-section')" class="px-1 py-1.5 hover:bg-white/10 rounded-xl transition-colors cursor-pointer group">
-                                <div class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
+                                <div id="kpi-val-community" class="font-serif font-bold text-2xl md:text-4xl text-gold-400 leading-none group-hover:scale-105 transition-transform">2+</div>
                                 <div data-i18n="stat_community" class="text-[10.5px] md:text-sm font-medium text-white/95 mt-1 leading-tight">Community Programs</div>
                             </button>
                         </div>
@@ -669,7 +689,7 @@
                         </div>
 
                         <div class="col-span-5 md:col-span-4 flex justify-end">
-                            <div class="w-full h-44 md:h-72 rounded-2xl md:rounded-3xl p-[2px] bg-white shadow-md overflow-hidden">
+                            <div class="w-full h-44 md:h-72 rounded-2xl md:rounded-3xl p-[2px] bg-white/70 shadow-md overflow-hidden">
                                 <div class="w-full h-full rounded-[14px] md:rounded-[22px] overflow-hidden bg-gradient-to-b from-[#173D8A] to-[#0A2259] flex items-end justify-center">
                                     <img 
                                         src="assets/foto-about-navy.jpg" 
@@ -685,6 +705,11 @@
 
                 <!-- 2. PENDIDIKAN / EDUCATION CARDS (SLIDER + POLINELA & SMKN 1 BANDAR LAMPUNG) -->
                 <div class="space-y-3 md:space-y-4">
+                    <div class="flex items-center justify-end px-1">
+                        <button type="button" onclick="openAdminAddModal('education')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10.5px] md:text-xs px-3 py-1 rounded-full shadow-xs transition-colors cursor-pointer">
+                            <span>+ Tambah Pendidikan</span>
+                        </button>
+                    </div>
                     <!-- Card 2A: Politeknik Negeri Lampung -->
                     <div class="glass-card rounded-2xl md:rounded-3xl p-3.5 md:p-6">
                         <div class="grid grid-cols-12 items-center gap-3 md:gap-8">
@@ -798,6 +823,9 @@
                             <p data-i18n="edu_smk_detail_b2">• Completed vocational competency certification and financial administration practicum.</p>
                         </div>
                     </div>
+
+                    <!-- Dynamic Education Cards added via Admin Mode -->
+                    <div id="dynamic-education-list" class="space-y-3 md:space-y-4"></div>
                 </div>
 
                 <!-- 3. ORGANISASI / ORGANIZATIONS CARD + EXPANDED DETAIL -->
@@ -805,19 +833,22 @@
                     <div class="glass-card rounded-2xl md:rounded-3xl p-3.5 md:p-6">
                         <div class="grid grid-cols-12 items-start gap-2.5 md:gap-8">
                             <div class="col-span-7 md:col-span-7 space-y-1.5 md:space-y-3">
-                                <div class="flex items-center gap-2 md:gap-3">
-                                    <svg class="w-5 h-5 md:w-6 md:h-6 text-navy-900 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <div class="flex flex-wrap items-center gap-1.5 md:gap-2.5">
+                                    <svg class="w-4 h-4 md:w-6 md:h-6 text-navy-900 shrink-0" viewBox="0 0 24 24" fill="currentColor">
                                         <path d="M12 12a4 4 0 1 0-4-4 4 4 0 0 0 4 4zm-6 2a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm12 0a3 3 0 1 0-3-3 3 3 0 0 0 3 3zm-6 1c-3.33 0-6 1.67-6 3.75V20h12v-1.25C18 16.67 15.33 15 12 15z"/>
                                     </svg>
                                     <span data-i18n="org_heading" class="font-serif font-bold text-sm md:text-lg text-navy-900">Organizations</span>
-                                    <span class="h-[1.5px] flex-1 bg-gold-500/70 rounded-full"></span>
+                                    <span class="hidden sm:inline-block h-[1.5px] flex-1 bg-gold-500/70 rounded-full"></span>
+                                    <button type="button" onclick="openAdminAddModal('organization')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                                        <span>+ Tambah</span>
+                                    </button>
                                 </div>
 
                                 <h3 data-i18n="org_name" class="font-serif font-bold text-[12.5px] md:text-base text-navy-900 leading-snug">
                                     Accounting Student Association (HMJA)
                                 </h3>
 
-                                <ul class="text-[10.5px] md:text-sm text-navy-900/85 space-y-0.5 pl-3.5 md:pl-5 list-disc">
+                                <ul id="org-roles-list" class="text-[10.5px] md:text-sm text-navy-900/85 space-y-0.5 pl-3.5 md:pl-5 list-disc">
                                     <li data-i18n="org_role_1">General Secretary</li>
                                     <li data-i18n="org_role_2">Event Management Division Member</li>
                                 </ul>
@@ -833,8 +864,8 @@
                             </div>
 
                             <div class="col-span-5 md:col-span-5 space-y-1.5">
-                                <div class="flex items-center justify-center gap-1 text-[9.5px] md:text-xs font-bold text-navy-900">
-                                    <svg class="w-3 h-3 md:w-3.5 md:h-3.5 text-navy-900" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <div class="flex items-center justify-center gap-1 text-[9.5px] md:text-xs font-bold text-navy-900 whitespace-nowrap">
+                                    <svg class="w-3 h-3 md:w-3.5 md:h-3.5 text-navy-900 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                                         <rect x="3" y="3" width="18" height="18" rx="2"/>
                                         <circle cx="8.5" cy="8.5" r="1.5"/>
                                         <polyline points="21 15 16 10 5 21"/>
@@ -887,6 +918,9 @@
                                 </svg>
                                 <span data-i18n="intern_heading" class="font-serif font-bold text-sm md:text-lg text-navy-900 whitespace-nowrap">Internship Experience</span>
                                 <span class="h-[1.5px] flex-1 bg-gold-500/70 rounded-full"></span>
+                                <button type="button" onclick="openAdminAddModal('internship')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] px-2.5 py-0.5 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                                    <span>+ Tambah Magang</span>
+                                </button>
                             </div>
 
                             <h3 id="intern-company" class="font-serif font-bold text-[12.5px] md:text-base text-navy-900 leading-snug">
@@ -898,13 +932,14 @@
                                 <li>Managed taxpayer records and generated e-billing codes</li>
                             </ul>
 
-                            <div class="pt-1">
+                            <div class="pt-1 flex flex-wrap items-center gap-2">
                                 <button onclick="switchInternExp()" class="inline-flex items-center gap-1.5 bg-white hover:bg-blue-50/70 text-navy-900 font-semibold text-[10.5px] md:text-xs px-3.5 md:px-5 py-1 md:py-2 rounded-full border border-navy-900/45 transition-colors cursor-pointer">
                                     <span id="intern-btn-label">Experience 1</span>
                                     <svg class="w-3 h-3 md:w-3.5 md:h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
                                         <polyline points="9 18 15 12 9 6"/>
                                     </svg>
                                 </button>
+                                <span id="intern-count-badge" class="text-[10px] md:text-xs font-semibold text-navy-900/65">1 / 2</span>
                             </div>
                         </div>
 
@@ -1078,11 +1113,14 @@
 
                 <!-- 1. SECTION: PROJECT (APPLICATION) -->
                 <div class="space-y-2 md:space-y-4">
-                    <div class="flex items-center justify-between px-1">
+                    <div class="flex items-center justify-between gap-2 px-1">
                         <div class="flex items-center gap-2 md:gap-3">
                             <span class="w-7 md:w-12 h-[2px] bg-gold-500 rounded-full"></span>
                             <h1 data-i18n="proj_page_title" class="font-serif font-bold text-[22px] md:text-3xl text-navy-900 leading-none">Projects</h1>
                         </div>
+                        <button type="button" onclick="openAdminAddModal('project')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] md:text-xs px-3 py-1 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                            <span>+ Tambah Proyek</span>
+                        </button>
                     </div>
 
                     <div class="grid grid-cols-12 gap-2.5 md:gap-6 items-stretch">
@@ -1214,19 +1252,27 @@
                             </button>
                         </div>
                     </div>
+
+                    <!-- Dynamic Projects Showcase Cards added via Admin Mode -->
+                    <div id="dynamic-projects-showcase-list" class="space-y-3 md:space-y-4"></div>
                 </div>
 
 
                 <!-- 3. SECTION: PUBLICATIONS & WORKS -->
                 <div id="projects-works-section" class="space-y-2 md:space-y-4 rounded-2xl transition-all duration-300">
-                    <div class="flex items-center gap-2 md:gap-3 px-1">
-                        <span class="w-7 md:w-12 h-[2px] bg-gold-500 rounded-full"></span>
-                        <h2 data-i18n="works_section_title" class="font-serif font-bold text-[20px] md:text-2xl text-navy-900 leading-none">Publications & Works</h2>
+                    <div class="flex items-center justify-between gap-2 px-1">
+                        <div class="flex items-center gap-2 md:gap-3">
+                            <span class="w-7 md:w-12 h-[2px] bg-gold-500 rounded-full"></span>
+                            <h2 data-i18n="works_section_title" class="font-serif font-bold text-[20px] md:text-2xl text-navy-900 leading-none">Publications & Works</h2>
+                        </div>
+                        <button type="button" onclick="openAdminAddModal('publication')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] md:text-xs px-3 py-1 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                            <span>+ Tambah Karya</span>
+                        </button>
                     </div>
 
                     <div class="glass-card rounded-2xl md:rounded-3xl p-3 md:p-6 space-y-3 md:space-y-5">
                         
-                        <div class="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
+                        <div id="publications-pdf-grid" class="grid grid-cols-3 md:grid-cols-6 gap-2 md:gap-3">
                             <a href="assets/karya-1.pdf" target="_blank" onclick="handlePdfClick(event, 'Tax Aggressiveness Research (INAF)', 'assets/karya-1.pdf')" class="group relative bg-gradient-to-br from-[#E4EEFC] via-white to-[#DCE8FA] rounded-xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col">
                                 <svg class="absolute top-0 left-0 w-9 h-7 pointer-events-none" viewBox="0 0 40 30" fill="none">
                                     <path d="M0,0 L32,0 C20,6 9,15 0,25 Z" fill="#0A2259"/>
@@ -1387,23 +1433,30 @@
 
                 <!-- 4. SECTION: COMMUNITY ENGAGEMENT -->
                 <div id="projects-pkm-section" class="space-y-2 md:space-y-4 rounded-2xl transition-all duration-300">
-                    <div class="flex items-center gap-2 md:gap-3 px-1">
-                        <span class="w-7 md:w-12 h-[2px] bg-gold-500 rounded-full"></span>
-                        <h2 data-i18n="pkm_section_title" class="font-serif font-bold text-[18px] md:text-2xl text-navy-900 leading-none">Community Engagement</h2>
+                    <div class="flex items-center justify-between gap-2 px-1">
+                        <div class="flex items-center gap-2 md:gap-3">
+                            <span class="w-7 md:w-12 h-[2px] bg-gold-500 rounded-full"></span>
+                            <h2 data-i18n="pkm_section_title" class="font-serif font-bold text-[18px] md:text-2xl text-navy-900 leading-none">Community Engagement</h2>
+                        </div>
+                        <button type="button" onclick="openAdminAddModal('community')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] md:text-xs px-3 py-1 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                            <span>+ Tambah Pengabdian</span>
+                        </button>
                     </div>
 
-                    <div class="glass-card rounded-2xl md:rounded-3xl p-3 md:p-6">
-                        <div class="grid grid-cols-12 items-center gap-2.5 md:gap-6">
-                            <div class="col-span-6 glass-subcard rounded-xl md:rounded-2xl p-2.5 md:p-5">
-                                <p data-i18n="pkm_desc" class="text-[9.5px] md:text-sm text-navy-900/85 leading-[1.5] md:leading-relaxed">
-                                    A community outreach initiative providing digital literacy training and practical bookkeeping workshops to empower local micro-enterprises and residents.
-                                </p>
-                            </div>
-                            <div class="col-span-6 grid grid-cols-2 gap-1 md:gap-2">
-                                <img src="assets/pkm-1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/0A2259/FFFFFF?text=PKM+1';" alt="Community Service 1" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
-                                <img src="assets/pkm-2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/10317A/FFFFFF?text=PKM+2';" alt="Community Service 2" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
-                                <img src="assets/pkm-3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/19439E/FFFFFF?text=PKM+3';" alt="Community Service 3" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
-                                <img src="assets/pkm-4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/1E478A/FFFFFF?text=PKM+4';" alt="Community Service 4" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
+                    <div id="community-programs-list" class="space-y-3 md:space-y-4">
+                        <div class="glass-card rounded-2xl md:rounded-3xl p-3 md:p-6">
+                            <div class="grid grid-cols-12 items-center gap-2.5 md:gap-6">
+                                <div class="col-span-6 glass-subcard rounded-xl md:rounded-2xl p-2.5 md:p-5">
+                                    <p data-i18n="pkm_desc" class="text-[9.5px] md:text-sm text-navy-900/85 leading-[1.5] md:leading-relaxed">
+                                        A community outreach initiative providing digital literacy training and practical bookkeeping workshops to empower local micro-enterprises and residents.
+                                    </p>
+                                </div>
+                                <div class="col-span-6 grid grid-cols-2 gap-1 md:gap-2">
+                                    <img src="assets/pkm-1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/0A2259/FFFFFF?text=PKM+1';" alt="Community Service 1" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
+                                    <img src="assets/pkm-2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/10317A/FFFFFF?text=PKM+2';" alt="Community Service 2" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
+                                    <img src="assets/pkm-3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/19439E/FFFFFF?text=PKM+3';" alt="Community Service 3" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
+                                    <img src="assets/pkm-4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/130x90/1E478A/FFFFFF?text=PKM+4';" alt="Community Service 4" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">
+                                </div>
                             </div>
                         </div>
                     </div>
@@ -1460,6 +1513,9 @@
                         <span class="w-7 md:w-12 h-[2px] bg-gold-500 rounded-full"></span>
                         <h1 data-i18n="cred_page_title" class="font-serif font-bold text-[22px] md:text-3xl text-navy-900 leading-none">Credentials</h1>
                     </div>
+                    <button type="button" onclick="openAdminAddModal('credential')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] md:text-xs px-3 py-1 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                        <span>+ Tambah Kredensial</span>
+                    </button>
                 </div>
 
                 <!-- 1. SECTION: CERTIFICATIONS -->
@@ -1473,7 +1529,7 @@
                         <span class="h-[1.5px] flex-1 bg-gold-500/75 rounded-full"></span>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4">
+                    <div id="credentials-main-grid" class="grid grid-cols-1 md:grid-cols-2 gap-2.5 md:gap-4">
                         <div onclick="openImageModal('Certificate of Completion', 'assets/cert-main-1.jpg', 'Dicoding Indonesia • 2024 • ID: DIC-123456')" class="group glass-subcard rounded-xl md:rounded-2xl p-2.5 md:p-4 hover:border-gold-500/70 grid grid-cols-12 items-center gap-3 transition-all cursor-pointer">
                             <div class="col-span-5">
                                 <div class="w-full aspect-[16/11] rounded-lg overflow-hidden border border-slate-200 shadow-xs bg-slate-50">
@@ -1563,15 +1619,20 @@
 
                 <!-- 2. SECTION: ACHIEVEMENTS -->
                 <div class="glass-card rounded-2xl md:rounded-3xl p-3.5 md:p-6 space-y-3 md:space-y-5">
-                    <div class="flex items-center gap-2 md:gap-3">
-                        <svg class="w-5 h-5 md:w-6 md:h-6 text-navy-900 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M6 3h12v5a6 6 0 0 1-5 5.91V17h3a1 1 0 0 1 1 1v2H7v-2a1 1 0 0 1 1-1h3v-3.09A6 6 0 0 1 6 8V3zm-4 2h3v3a3 3 0 0 1-3-3zm20 0a3 3 0 0 1-3 3V5h3z"/>
-                        </svg>
-                        <h2 data-i18n="cred_ach_heading" class="font-serif font-bold text-[15px] md:text-xl text-navy-900">Achievements</h2>
-                        <span class="h-[1.5px] flex-1 bg-gold-500/75 rounded-full"></span>
+                    <div class="flex items-center justify-between gap-2 md:gap-3">
+                        <div class="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
+                            <svg class="w-5 h-5 md:w-6 md:h-6 text-navy-900 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M6 3h12v5a6 6 0 0 1-5 5.91V17h3a1 1 0 0 1 1 1v2H7v-2a1 1 0 0 1 1-1h3v-3.09A6 6 0 0 1 6 8V3zm-4 2h3v3a3 3 0 0 1-3-3zm20 0a3 3 0 0 1-3 3V5h3z"/>
+                            </svg>
+                            <h2 data-i18n="cred_ach_heading" class="font-serif font-bold text-[15px] md:text-xl text-navy-900 shrink-0">Achievements</h2>
+                            <span class="h-[1.5px] flex-1 bg-gold-500/75 rounded-full"></span>
+                        </div>
+                        <button type="button" onclick="openAdminAddModal('achievement')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] md:text-xs px-2.5 py-0.5 md:px-3 md:py-1 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                            <span>+ Tambah Pencapaian</span>
+                        </button>
                     </div>
 
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
+                    <div id="credentials-achievements-grid" class="grid grid-cols-1 md:grid-cols-2 gap-3 md:gap-6">
                         <div class="space-y-2">
                             <div class="bg-blue-50/60 border-l-[3.5px] border-gold-500 rounded-r-lg px-2.5 py-1.5">
                                 <h3 data-i18n="ach_1_title" class="font-bold text-[11px] md:text-sm text-navy-900">1st Place — National Scientific Writing Competition</h3>
@@ -1595,21 +1656,38 @@
                                 <img onclick="openImageModal('Best Presenter — National Academic Seminar', this.src, 'Medal Documentation 4')" src="assets/ach-2-4.jpg" onerror="this.onerror=null;this.src='https://placehold.co/140x105/1E478A/FFFFFF?text=Medal+4';" alt="Best Presenter 4" class="w-full h-14 md:h-20 object-cover rounded-lg border border-slate-200 cursor-pointer hover:opacity-90">
                             </div>
                         </div>
+
+                        <div class="space-y-2">
+                            <div class="bg-blue-50/60 border-l-[3.5px] border-gold-500 rounded-r-lg px-2.5 py-1.5">
+                                <h3 data-i18n="ach_2_title" class="font-bold text-[11px] md:text-sm text-navy-900">Best Presenter — National Academic Seminar</h3>
+                            </div>
+                            <div class="grid grid-cols-4 gap-1.5 md:gap-2">
+                                <img onclick="openImageModal('Best Presenter — National Academic Seminar', this.src, 'Presentation Documentation 1')" src="assets/ach-2-1.jpg" onerror="handleImgFallback(this, 'Keynote Pitch');" alt="Best Presenter 1" class="w-full h-14 md:h-20 object-cover rounded-lg border border-slate-200 cursor-pointer hover:opacity-90">
+                                <img onclick="openImageModal('Best Presenter — National Academic Seminar', this.src, 'Presentation Documentation 2')" src="assets/ach-2-2.jpg" onerror="handleImgFallback(this, 'Seminar Session');" alt="Best Presenter 2" class="w-full h-14 md:h-20 object-cover rounded-lg border border-slate-200 cursor-pointer hover:opacity-90">
+                                <img onclick="openImageModal('Best Presenter — National Academic Seminar', this.src, 'Presentation Documentation 3')" src="assets/ach-2-3.jpg" onerror="handleImgFallback(this, 'Q&A Panel');" alt="Best Presenter 3" class="w-full h-14 md:h-20 object-cover rounded-lg border border-slate-200 cursor-pointer hover:opacity-90">
+                                <img onclick="openImageModal('Best Presenter — National Academic Seminar', this.src, 'Medal Documentation 4')" src="assets/ach-2-4.jpg" onerror="handleImgFallback(this, 'Best Presenter');" alt="Best Presenter 4" class="w-full h-14 md:h-20 object-cover rounded-lg border border-slate-200 cursor-pointer hover:opacity-90">
+                            </div>
+                        </div>
                     </div>
                 </div>
 
 
                 <!-- 3. SECTION: ADDITIONAL CERTIFICATES -->
                 <div class="glass-card rounded-2xl md:rounded-3xl p-3.5 md:p-6 space-y-2.5 md:space-y-4">
-                    <div class="flex items-center gap-2 md:gap-3">
-                        <svg class="w-5 h-5 md:w-6 md:h-6 text-navy-900 shrink-0" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 9H15zM8 13h8v1.5H8V13zm0 3h5v1.5H8V16z"/>
-                        </svg>
-                        <h2 data-i18n="cred_other_heading" class="font-serif font-bold text-[15px] md:text-xl text-navy-900">Additional Certificates</h2>
-                        <span class="h-[1.5px] flex-1 bg-gold-500/75 rounded-full"></span>
+                    <div class="flex items-center justify-between gap-2 md:gap-3">
+                        <div class="flex items-center gap-2 md:gap-3 flex-1 min-w-0">
+                            <svg class="w-5 h-5 md:w-6 md:h-6 text-navy-900 shrink-0" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8l-6-6zm1 7V3.5L18.5 9H15zM8 13h8v1.5H8V13zm0 3h5v1.5H8V16z"/>
+                            </svg>
+                            <h2 data-i18n="cred_other_heading" class="font-serif font-bold text-[15px] md:text-xl text-navy-900 shrink-0">Additional Certificates</h2>
+                            <span class="h-[1.5px] flex-1 bg-gold-500/75 rounded-full"></span>
+                        </div>
+                        <button type="button" onclick="openAdminAddModal('other_cert')" class="admin-only-btn hidden inline-flex items-center gap-1 bg-gold-500 hover:bg-gold-600 text-navy-950 font-bold text-[10px] md:text-xs px-2.5 py-0.5 md:px-3 md:py-1 rounded-full shadow-xs transition-colors cursor-pointer shrink-0">
+                            <span>+ Tambah Sertifikat</span>
+                        </button>
                     </div>
 
-                    <div class="grid grid-cols-4 md:grid-cols-6 gap-1.5 md:gap-3">
+                    <div id="credentials-other-grid" class="grid grid-cols-4 md:grid-cols-6 gap-1.5 md:gap-3">
                         <img onclick="openImageModal('Competency Certificate #1', this.src, 'Click close to return')" src="assets/cert-other-1.jpg" onerror="this.onerror=null;this.src='https://placehold.co/160x115/F8FAFC/0A2259?text=CERT+1';" alt="Certificate 1" class="w-full aspect-[16/11] object-cover rounded-md md:rounded-lg border border-slate-200 shadow-2xs cursor-pointer hover:scale-105 transition-transform">
                         <img onclick="openImageModal('Competency Certificate #2', this.src, 'Click close to return')" src="assets/cert-other-2.jpg" onerror="this.onerror=null;this.src='https://placehold.co/160x115/F8FAFC/0A2259?text=CERT+2';" alt="Certificate 2" class="w-full aspect-[16/11] object-cover rounded-md md:rounded-lg border border-slate-200 shadow-2xs cursor-pointer hover:scale-105 transition-transform">
                         <img onclick="openImageModal('Competency Certificate #3', this.src, 'Click close to return')" src="assets/cert-other-3.jpg" onerror="this.onerror=null;this.src='https://placehold.co/160x115/F8FAFC/0A2259?text=CERT+3';" alt="Certificate 3" class="w-full aspect-[16/11] object-cover rounded-md md:rounded-lg border border-slate-200 shadow-2xs cursor-pointer hover:scale-105 transition-transform">
@@ -1789,6 +1867,8 @@
                         </div>
 
                         <form onsubmit="handleContactPageSubmit(event)" class="space-y-2.5 md:space-y-3.5">
+                            <!-- Honeypot anti-spam trap -->
+                            <input type="text" name="website_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
                             <div class="relative">
                                 <span class="absolute inset-y-0 left-3.5 flex items-center text-navy-900/75 pointer-events-none z-10">
                                     <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
@@ -1835,7 +1915,7 @@
                     </div>
                 </div>
 
-                <!-- FOOTER THANK YOU & COPYRIGHT -->
+                <!-- FOOTER THANK YOU & COPYRIGHT (3x click triggers hidden PIN login) -->
                 <div class="relative z-20 pt-2 md:pt-5 pb-6 md:pb-4 text-center space-y-1.5">
                     <div class="flex items-center justify-center gap-3 px-8 md:px-40">
                         <span class="h-[1px] flex-1 bg-gradient-to-r from-transparent to-gold-500"></span>
@@ -1847,7 +1927,7 @@
                     <h3 data-i18n="footer_thanks" class="font-serif font-bold text-[15px] md:text-lg text-navy-900 leading-snug">
                         Thank you for visiting<br class="md:hidden"> my portfolio
                     </h3>
-                    <p data-i18n="footer_copyright" class="text-[9.5px] md:text-xs text-navy-900/75 font-medium">
+                    <p id="footer-copyright-trigger" onclick="handleCopyrightTripleClick()" data-i18n="footer_copyright" class="text-[9.5px] md:text-xs text-navy-900/75 font-medium select-none cursor-pointer">
                         © 2026 Adelia. All rights reserved.
                     </p>
                 </div>
@@ -1949,12 +2029,19 @@
 
 
     <!-- =========================================================
-         8. JAVASCRIPT (FULL BILINGUAL & INTERACTIVITY)
+         8. JAVASCRIPT (FULL BILINGUAL, ANTI-SPAM, SHEETS & ADMIN MODE)
          ========================================================= -->
     <script>
+        var APPS_SCRIPT_URL = ''; // Tempel URL Web App (/exec) Google Apps Script kamu di sini
+        var ADMIN_DEFAULT_PIN = '202608';
+
         var currentLang = 'en';
         var orgRoleIndex = 0;
         var internIndex = 0;
+        var isAdminActive = false;
+        var currentAdminPin = '';
+        var copyrightClickCount = 0;
+        var copyrightClickTimer = null;
 
         // Dark / Light Mode System
         function applyTheme(isDark) {
@@ -2060,16 +2147,13 @@
             });
         })();
 
-        // URL Tujuan Aplikasi & Studi Kasus
         var projectLinks = {
             app: 'https://vercel.com',
             case: 'assets/karya-1.pdf'
         };
 
-        // Comprehensive Professional Bilingual Dictionary (EN & ID)
         var translations = {
             en: {
-                // Navigation & Hero
                 hero_welcome: "Welcome to My Portfolio",
                 hero_roles: "Accounting | Tax | Finance |<br>Asset Management",
                 hero_quote: "“Turning Numbers<br>into Strategic Value<br>for a Sustainable Future.”",
@@ -2105,7 +2189,6 @@
                 bnav_credentials: "Credentials",
                 bnav_contact: "Contact",
 
-                // About Page
                 about_page_title: "About",
                 about_hi: "Hi, I’m",
                 about_page_bio: "An Accounting and Taxation student with a strong focus on corporate finance and asset management. Dedicated to transforming complex financial data into actionable insights that foster sustainable business growth.",
@@ -2139,7 +2222,6 @@
                 hs_acc: "Accounting",
                 hs_tax: "Taxation",
 
-                // Projects Page
                 proj_page_title: "Projects",
                 proj_app_title: "Application Overview",
                 proj_app_desc: "A web-based financial management application engineered to streamline transaction recording, automate financial reporting, and monitor real-time fiscal performance.",
@@ -2161,7 +2243,6 @@
                 pkm_section_title: "Community Engagement",
                 pkm_desc: "A community outreach initiative providing digital literacy training and practical bookkeeping workshops to empower local micro-enterprises and residents.",
 
-                // Credentials Page
                 cred_page_title: "Credentials",
                 cred_cert_heading: "Certifications",
                 cred_ach_heading: "Achievements",
@@ -2169,7 +2250,6 @@
                 ach_2_title: "Best Presenter — National Academic Seminar",
                 cred_other_heading: "Additional Certificates",
 
-                // Contact Page
                 contact_eyebrow: "Contact",
                 contact_heading: "Get in Touch",
                 contact_subtitle: "Let’s connect and discuss opportunities further",
@@ -2180,7 +2260,6 @@
                 footer_copyright: "© 2026 Adelia. All rights reserved."
             },
             id: {
-                // Navigasi & Hero
                 hero_welcome: "Selamat Datang di Portofolio Saya",
                 hero_roles: "Akuntansi | Pajak | Keuangan |<br>Manajemen Aset",
                 hero_quote: "“Mengubah Angka<br>menjadi Nilai Strategis<br>untuk Masa Depan Berkelanjutan.”",
@@ -2216,7 +2295,6 @@
                 bnav_credentials: "Kredensial",
                 bnav_contact: "Kontak",
 
-                // Halaman About
                 about_page_title: "Tentang",
                 about_hi: "Halo, Saya",
                 about_page_bio: "Mahasiswa Akuntansi dan Perpajakan dengan minat kuat di bidang keuangan perusahaan dan manajemen aset. Berdedikasi mengubah data keuangan menjadi wawasan berharga serta mendorong pertumbuhan bisnis berkelanjutan.",
@@ -2250,7 +2328,6 @@
                 hs_acc: "Akuntansi",
                 hs_tax: "Perpajakan",
 
-                // Halaman Projects
                 proj_page_title: "Proyek",
                 proj_app_title: "Penjelasan Singkat Aplikasi",
                 proj_app_desc: "Aplikasi manajemen keuangan berbasis web yang dirancang untuk memudahkan pencatatan transaksi, otomatisasi laporan keuangan, dan pemantauan kinerja secara real-time.",
@@ -2272,7 +2349,6 @@
                 pkm_section_title: "Pengabdian Masyarakat",
                 pkm_desc: "Program pengabdian masyarakat berupa pelatihan literasi digital dan pendampingan pembukuan praktis untuk memberdayakan pelaku UMKM dan warga sekitar.",
 
-                // Halaman Credentials
                 cred_page_title: "Kredensial",
                 cred_cert_heading: "Sertifikasi",
                 cred_ach_heading: "Pencapaian",
@@ -2280,7 +2356,6 @@
                 ach_2_title: "Best Presenter Seminar Nasional",
                 cred_other_heading: "Sertifikat Lainnya",
 
-                // Halaman Contact
                 contact_eyebrow: "Kontak",
                 contact_heading: "Hubungi Saya",
                 contact_subtitle: "Mari terhubung dan berdiskusi lebih lanjut",
@@ -2362,30 +2437,80 @@
             ]
         };
 
+        /**
+         * Normalizes Google Drive share URLs into direct image URLs.
+         */
+        function normalizeMediaUrl(url) {
+            if (!url) return '';
+            var trimmed = String(url).trim();
+            if (!trimmed) return '';
+            var fileMatch = trimmed.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                return 'https://lh3.googleusercontent.com/d/' + fileMatch[1];
+            }
+            var idMatch = trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (idMatch && idMatch[1] && trimmed.indexOf('drive.google.com') !== -1) {
+                return 'https://lh3.googleusercontent.com/d/' + idMatch[1];
+            }
+            return trimmed;
+        }
+
         function updateDynamicBlocks() {
+            var orgListEn = orgRolesData.en;
+            var orgListId = orgRolesData.id;
+            if (orgRoleIndex >= orgListEn.length) orgRoleIndex = 0;
+
             var currentOrg = orgRolesData[currentLang][orgRoleIndex];
             var orgPosEl = document.getElementById('org-pos-label');
             var orgTitleEl = document.getElementById('org-detail-title');
             var orgDescEl = document.getElementById('org-detail-desc');
+            var orgRolesUl = document.getElementById('org-roles-list');
+
             if (orgPosEl) orgPosEl.textContent = currentOrg.label;
             if (orgTitleEl) orgTitleEl.textContent = currentOrg.title;
             if (orgDescEl) orgDescEl.textContent = currentOrg.desc;
+            if (orgRolesUl) {
+                var rolesSource = currentLang === 'en' ? orgListEn : orgListId;
+                orgRolesUl.innerHTML = rolesSource.map(function (r) {
+                    var cleanRole = (r.title || '').replace(/^Organizational Experience Details —\s*/i, '').replace(/^Detail Pengalaman Organisasi —\s*/i, '');
+                    return '<li>' + cleanRole + '</li>';
+                }).join('');
+            }
+
+            var internListEn = internshipsData.en;
+            var internListId = internshipsData.id;
+            if (internIndex >= internListEn.length) internIndex = 0;
 
             var currentIntern = internshipsData[currentLang][internIndex];
             var internBtnEl = document.getElementById('intern-btn-label');
             var internCompEl = document.getElementById('intern-company');
             var internTasksEl = document.getElementById('intern-tasks');
+            var internBadgeEl = document.getElementById('intern-count-badge');
+
             if (internBtnEl) internBtnEl.textContent = currentIntern.label;
             if (internCompEl) internCompEl.textContent = currentIntern.company;
             if (internTasksEl) {
-                internTasksEl.innerHTML = currentIntern.tasks.map(function (t) { return '<li>' + t + '</li>'; }).join('');
+                internTasksEl.innerHTML = (currentIntern.tasks || []).map(function (t) { return '<li>' + t + '</li>'; }).join('');
             }
-            for (var i = 0; i < 4; i++) {
-                var imgEl = document.getElementById('intern-img-' + (i + 1));
-                if (imgEl && currentIntern.imgs[i]) imgEl.src = currentIntern.imgs[i];
+            if (internBadgeEl) {
+                internBadgeEl.textContent = (internIndex + 1) + ' / ' + internListEn.length;
             }
 
-            // Update Contact Input Placeholders
+            var defaultFallbacks = [
+                'assets/magang-1.jpg',
+                'assets/magang-2.jpg',
+                'assets/magang-3.jpg',
+                'assets/magang-4.jpg'
+            ];
+
+            for (var i = 0; i < 4; i++) {
+                var imgEl = document.getElementById('intern-img-' + (i + 1));
+                if (imgEl) {
+                    var rawSrc = (currentIntern.imgs && currentIntern.imgs[i]) ? currentIntern.imgs[i] : defaultFallbacks[i];
+                    imgEl.src = normalizeMediaUrl(rawSrc) || defaultFallbacks[i];
+                }
+            }
+
             var nameInput = document.getElementById('contact-name');
             var emailInput = document.getElementById('contact-email');
             var msgInput = document.getElementById('contact-message');
@@ -2539,11 +2664,11 @@
                 document.getElementById('modal-body').innerHTML =
                     '<p class="text-sm text-navy-900/80">' + promptText + '</p>' +
                     '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">' +
-                    '<a href="assets/CV-Adelia-EN.pdf" download onclick="showToast(\'' + toastEn + '\')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-gold-500 bg-slate-50 hover:bg-blue-50/60 transition-all">' +
+                    '<a href="assets/CV-Adelia-EN.pdf" download onclick="showToast(\'' + toastEn + '\')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-gold-500 glass-subcard hover:bg-blue-50/60 transition-all">' +
                     '<div><div class="font-bold text-sm text-navy-900">CV — English</div><div class="text-xs text-navy-900/65">assets/CV-Adelia-EN.pdf</div></div>' +
                     '<span class="px-2.5 py-1 rounded-full bg-navy-900 text-gold-400 text-xs font-bold">PDF</span>' +
                     '</a>' +
-                    '<a href="assets/CV-Adelia-ID.pdf" download onclick="showToast(\'' + toastId + '\')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-gold-500 bg-slate-50 hover:bg-blue-50/60 transition-all">' +
+                    '<a href="assets/CV-Adelia-ID.pdf" download onclick="showToast(\'' + toastId + '\')" class="flex items-center justify-between p-3.5 rounded-2xl border border-slate-200 hover:border-gold-500 glass-subcard hover:bg-blue-50/60 transition-all">' +
                     '<div><div class="font-bold text-sm text-navy-900">CV — Indonesia</div><div class="text-xs text-navy-900/65">assets/CV-Adelia-ID.pdf</div></div>' +
                     '<span class="px-2.5 py-1 rounded-full bg-navy-900 text-gold-400 text-xs font-bold">PDF</span>' +
                     '</a>' +
@@ -2680,19 +2805,58 @@
             window._toastTimer = setTimeout(function () {
                 toast.classList.add('hidden');
                 toast.classList.remove('flex');
-            }, 3200);
+            }, 3400);
         }
 
+        /**
+         * Anti-spam handler for the Contact form:
+         * 1. Silent honeypot check for bots
+         * 2. 60-second cooldown rate limit
+         * 3. Basic link count and spam keyword filter
+         */
         function handleContactPageSubmit(e) {
             e.preventDefault();
-            var btn = e.target.querySelector('button[type="submit"]');
+            var form = e.target;
+
+            // 1. Honeypot bot check
+            var hp = form.querySelector('input[name="website_url"]');
+            if (hp && hp.value.trim() !== '') {
+                showToast(currentLang === 'en' ? 'Your message has been sent successfully!' : 'Pesan berhasil dikirim ke email!');
+                form.reset();
+                return;
+            }
+
+            // 2. Cooldown check (60 seconds)
+            var lastTs = 0;
+            try { lastTs = parseInt(localStorage.getItem('adelia_contact_ts') || '0', 10); } catch (err) {}
+            var waitSec = Math.ceil((60000 - (Date.now() - lastTs)) / 1000);
+            if (waitSec > 0) {
+                showToast(
+                    currentLang === 'en'
+                        ? 'Please wait ' + waitSec + 's before sending another message.'
+                        : 'Tunggu ' + waitSec + ' detik sebelum mengirim pesan berikutnya.'
+                );
+                return;
+            }
+
+            var btn = form.querySelector('button[type="submit"]');
             var origHtml = btn.innerHTML;
-            var name = document.getElementById('contact-name').value;
-            var email = document.getElementById('contact-email').value;
-            var message = document.getElementById('contact-message').value;
+            var name = document.getElementById('contact-name').value.trim();
+            var email = document.getElementById('contact-email').value.trim();
+            var message = document.getElementById('contact-message').value.trim();
+
+            // 3. Basic spam link/keyword filter
+            var lowerMsg = message.toLowerCase();
+            var links = lowerMsg.match(/https?:\/\/|www\./g) || [];
+            var blocked = ['slot gacor', 'judi', 'casino', 'viagra', 'pinjol ilegal'];
+            if (message.length < 6 || links.length > 2 || blocked.some(function (w) { return lowerMsg.indexOf(w) !== -1; })) {
+                showToast(currentLang === 'en' ? 'Message blocked by anti-spam filter.' : 'Pesan ditolak oleh filter anti-spam.');
+                return;
+            }
 
             btn.disabled = true;
             btn.innerHTML = '<span>' + (currentLang === 'en' ? 'Sending...' : 'Mengirim...') + '</span>';
+            try { localStorage.setItem('adelia_contact_ts', String(Date.now())); } catch (err) {}
 
             fetch('https://formsubmit.co/ajax/adelia@email.com', {
                 method: 'POST',
@@ -2702,7 +2866,7 @@
             .then(function (res) {
                 if (res.ok) {
                     showToast(currentLang === 'en' ? 'Your message has been sent successfully!' : 'Pesan berhasil dikirim ke email!');
-                    e.target.reset();
+                    form.reset();
                 } else {
                     showToast(currentLang === 'en' ? 'Message logged! Please verify FormSubmit activation in your inbox.' : 'Pesan tercatat! Pastikan aktivasi FormSubmit di email Anda.');
                 }
@@ -2714,6 +2878,430 @@
                 btn.disabled = false;
                 btn.innerHTML = origHtml;
             });
+        }
+
+        /* =========================================================
+           ADMIN MODE (3x Klik pada © 2026 Adelia di Halaman Contact)
+           ========================================================= */
+        function handleCopyrightTripleClick() {
+            copyrightClickCount += 1;
+            clearTimeout(copyrightClickTimer);
+            copyrightClickTimer = setTimeout(function () {
+                copyrightClickCount = 0;
+            }, 1500);
+
+            if (copyrightClickCount >= 3) {
+                copyrightClickCount = 0;
+                if (isAdminActive) {
+                    showToast('Admin Mode sudah aktif.');
+                } else {
+                    openAdminPinModal();
+                }
+            }
+        }
+
+        function openAdminPinModal() {
+            document.getElementById('modal-title').textContent = 'Admin Mode — Login PIN';
+            document.getElementById('modal-body').innerHTML =
+                '<div class="space-y-3">' +
+                '<p class="text-xs sm:text-sm text-navy-900/80">Masukkan PIN Admin untuk memunculkan tombol <strong>+ Tambah</strong> di halaman About, Projects, dan Credentials. <span class="text-navy-900/60">(PIN Bawaan: <code class="font-bold">202608</code>)</span></p>' +
+                '<form onsubmit="verifyAdminPinSubmit(event)" class="space-y-3">' +
+                '<input id="admin-pin-field" type="password" required autocomplete="off" placeholder="Masukkan PIN Admin" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm text-navy-900 focus:outline-none focus:border-navy-900">' +
+                '<div class="flex justify-end gap-2">' +
+                '<button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold text-navy-900/75 hover:bg-slate-100 cursor-pointer">Batal</button>' +
+                '<button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 hover:bg-navy-800 text-gold-300 shadow-sm cursor-pointer">Masuk Admin</button>' +
+                '</div>' +
+                '</form>' +
+                '</div>';
+            showModalBox();
+            setTimeout(function () {
+                var f = document.getElementById('admin-pin-field');
+                if (f) f.focus();
+            }, 80);
+        }
+
+        function verifyAdminPinSubmit(e) {
+            e.preventDefault();
+            var pinVal = (document.getElementById('admin-pin-field').value || '').trim();
+            if (!pinVal) return;
+
+            if (APPS_SCRIPT_URL) {
+                fetch(APPS_SCRIPT_URL, {
+                    method: 'POST',
+                    body: JSON.stringify({ pin: pinVal, action: 'verify_pin' })
+                })
+                .then(function (r) { return r.json(); })
+                .then(function (res) {
+                    if (res && res.status === 'success') {
+                        enableAdminUI(pinVal);
+                    } else if (pinVal === ADMIN_DEFAULT_PIN) {
+                        enableAdminUI(pinVal);
+                    } else {
+                        showToast('PIN Admin salah!');
+                    }
+                })
+                .catch(function () {
+                    if (pinVal === ADMIN_DEFAULT_PIN) enableAdminUI(pinVal);
+                    else showToast('PIN Admin salah!');
+                });
+            } else {
+                if (pinVal === ADMIN_DEFAULT_PIN) {
+                    enableAdminUI(pinVal);
+                } else {
+                    showToast('PIN Admin salah! Gunakan PIN: 202608');
+                }
+            }
+        }
+
+        function enableAdminUI(pinVal) {
+            isAdminActive = true;
+            currentAdminPin = pinVal;
+            document.querySelectorAll('.admin-only-btn').forEach(function (el) {
+                el.classList.remove('hidden');
+            });
+            var bar = document.getElementById('admin-status-bar');
+            if (bar) bar.classList.remove('hidden');
+            closeModal();
+            showToast('Admin Mode aktif! Tombol "+ Tambah" sudah muncul.');
+        }
+
+        function logoutAdminMode() {
+            isAdminActive = false;
+            currentAdminPin = '';
+            document.querySelectorAll('.admin-only-btn').forEach(function (el) {
+                el.classList.add('hidden');
+            });
+            var bar = document.getElementById('admin-status-bar');
+            if (bar) bar.classList.add('hidden');
+            showToast('Admin Mode dikunci.');
+        }
+
+        function normalizeDriveImg(url) {
+            var s = String(url || '').trim();
+            var m = s.match(/\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (m && m[1]) return 'https://lh3.googleusercontent.com/d/' + m[1];
+            var q = s.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+            if (q && q[1] && s.indexOf('drive.google.com') !== -1) return 'https://lh3.googleusercontent.com/d/' + q[1];
+            return s;
+        }
+
+        function openAdminAddModal(type) {
+            if (!isAdminActive) {
+                openAdminPinModal();
+                return;
+            }
+            var titles = {
+                internship: 'Tambah Pengalaman Magang (Internships)',
+                education: 'Tambah Riwayat Pendidikan (Education)',
+                organization: 'Tambah Peran Organisasi (Organizations)',
+                project: 'Tambah Proyek / Studi Kasus (Projects_Showcase)',
+                community: 'Tambah Pengabdian Masyarakat (Community_Programs)',
+                publication: 'Tambah Karya / PDF (Publications_Media)',
+                achievement: 'Tambah Pencapaian / Prestasi (Credentials)',
+                other_cert: 'Tambah Sertifikat Lainnya (Credentials)',
+                credential: 'Tambah Sertifikat Utama / Kredensial (Credentials)'
+            };
+            document.getElementById('modal-title').textContent = titles[type] || 'Tambah Data';
+
+            var html = '';
+            if (type === 'internship') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'internship\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<input name="company_en" required placeholder="Nama Perusahaan (EN) — misal: Bank Indonesia Lampung" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="company_id" placeholder="Nama Perusahaan (ID) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="tasks_en" required placeholder="Tugas (EN, pisahkan dengan |) — misal: Audit laporan|Rekonsiliasi pajak" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="tasks_id" placeholder="Tugas (ID, pisahkan dengan |) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="photos" placeholder="Link Foto Drive (pisahkan dengan | maksimal 4 foto)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else if (type === 'education') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'education\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<input name="institution" required placeholder="Nama Institusi — misal: Universitas Lampung" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="degree_en" required placeholder="Jurusan & Tahun (EN) — misal: Master of Accounting (2026 – 2028)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="degree_id" placeholder="Jurusan & Tahun (ID) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="campus_img" placeholder="Link Foto Kampus (Google Drive / assets/...)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else if (type === 'organization') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'organization\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<input name="role_en" required placeholder="Jabatan (EN) — misal: Head of Tax Division" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="role_id" placeholder="Jabatan (ID) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<textarea name="desc_en" rows="2" required placeholder="Deskripsi peran..." class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900"></textarea>' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else if (type === 'project') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'project\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<select name="type" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<option value="application">Application</option>' +
+                    '<option value="case_study">Case Study</option>' +
+                    '</select>' +
+                    '<input name="title_en" required placeholder="Judul Proyek (EN) — misal: Tax & Asset Dashboard" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="title_id" placeholder="Judul Proyek (ID) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<textarea name="desc_en" rows="2" required placeholder="Deskripsi proyek..." class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900"></textarea>' +
+                    '<input name="tech_or_steps" placeholder="Teknologi / Tahapan (pisahkan dengan |) — misal: Excel|Power BI|PSAK" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="preview_img" placeholder="Link Gambar Preview (Google Drive / assets/...)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="action_url" placeholder="Link Aplikasi / Studi Kasus — https://..." class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else if (type === 'community') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'community\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<textarea name="desc_en" rows="2" required placeholder="Deskripsi Pengabdian (EN) — misal: Bookkeeping & tax literacy workshop..." class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900"></textarea>' +
+                    '<textarea name="desc_id" rows="2" placeholder="Deskripsi Pengabdian (ID) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900"></textarea>' +
+                    '<input name="photos" placeholder="Link Foto Dokumentasi Drive (pisahkan dengan | maksimal 4 foto)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else if (type === 'publication') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'publication\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<input name="label_en" required placeholder="Judul Singkat (EN) — misal: Coretax Audit Paper" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="label_id" placeholder="Judul Singkat (ID) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="target_url" required placeholder="Link PDF Google Drive — https://drive.google.com/..." class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else if (type === 'achievement') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'achievement\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<input name="title_en" required placeholder="Judul Pencapaian (EN) — misal: 1st Place — Accounting Competition" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="title_id" placeholder="Judul Pencapaian (ID) — opsional" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="year" placeholder="Tahun — misal: 2026" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="photos" placeholder="Link Foto Dokumentasi Drive (pisahkan dengan | maksimal 4 foto)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else if (type === 'other_cert') {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'other_cert\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<input name="title_en" required placeholder="Nama Sertifikat Tambahan — misal: Brevet Pajak A & B" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="year" placeholder="Tahun — misal: 2026" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="photo_url" required placeholder="Link Gambar Sertifikat (Google Drive / assets/...)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            } else {
+                html =
+                    '<form onsubmit="submitAdminData(event, \'credential\')" class="space-y-3 text-xs sm:text-sm">' +
+                    '<input name="title_en" required placeholder="Nama Sertifikat — misal: Brevet Pajak A & B" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="issuer" required placeholder="Penerbit — misal: Ikatan Akuntan Indonesia" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="year" placeholder="Tahun — misal: 2026" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<input name="photo_url" placeholder="Link Foto Sertifikat (Google Drive)" class="glass-input w-full px-3.5 py-2 rounded-xl text-navy-900">' +
+                    '<div class="flex justify-end gap-2"><button type="button" onclick="closeModal()" class="px-4 py-2 rounded-full text-xs font-semibold">Batal</button><button type="submit" class="px-5 py-2 rounded-full text-xs font-bold bg-navy-900 text-gold-300 cursor-pointer">Simpan</button></div></form>';
+            }
+
+            document.getElementById('modal-body').innerHTML = html;
+            showModalBox();
+        }
+
+        function submitAdminData(e, type) {
+            e.preventDefault();
+            var fd = new FormData(e.target);
+
+            if (type === 'internship') {
+                var cEn = (fd.get('company_en') || '').trim();
+                var cId = (fd.get('company_id') || cEn).trim();
+                var tEn = (fd.get('tasks_en') || '').trim();
+                var tId = (fd.get('tasks_id') || tEn).trim();
+                var rawImgs = (fd.get('photos') || '').trim();
+                var imgs = rawImgs
+                    ? rawImgs.split('|').map(function (u) { return normalizeDriveImg(u); }).filter(Boolean)
+                    : ['assets/magang-1.jpg', 'assets/magang-2.jpg', 'assets/magang-3.jpg', 'assets/magang-4.jpg'];
+
+                internshipsData.en.push({ label: 'Experience ' + (internshipsData.en.length + 1), company: cEn, tasks: tEn.split('|'), imgs: imgs });
+                internshipsData.id.push({ label: 'Pengalaman ' + (internshipsData.id.length + 1), company: cId, tasks: tId.split('|'), imgs: imgs });
+                internIndex = internshipsData.en.length - 1;
+                var kpi = document.getElementById('kpi-val-internships');
+                if (kpi) kpi.textContent = internshipsData.en.length + '+';
+                updateDynamicBlocks();
+                sendAdminPost('Internships', { company_en: cEn, company_id: cId, tasks_en: tEn, tasks_id: tId, img_1: imgs[0] || '', img_2: imgs[1] || '', img_3: imgs[2] || '', img_4: imgs[3] || '' });
+            } else if (type === 'education') {
+                var inst = (fd.get('institution') || '').trim();
+                var dEn = (fd.get('degree_en') || '').trim();
+                var dId = (fd.get('degree_id') || dEn).trim();
+                var img = normalizeDriveImg(fd.get('campus_img') || '') || 'assets/gedung-polinela.jpg';
+                var box = document.getElementById('dynamic-education-list');
+                if (box) {
+                    var el = document.createElement('div');
+                    el.className = 'glass-card rounded-2xl md:rounded-3xl p-3.5 md:p-6';
+                    el.innerHTML = '<div class="grid grid-cols-12 items-center gap-3 md:gap-8"><div class="col-span-7 md:col-span-8 space-y-1"><span class="font-serif font-bold text-sm md:text-lg text-navy-900">Education</span><h3 class="font-serif font-bold text-[13px] md:text-lg text-navy-900">' + inst + '</h3><p class="italic text-[11px] md:text-sm text-navy-900/80">' + (currentLang === 'en' ? dEn : dId) + '</p></div><div class="col-span-5 md:col-span-4"><div class="w-full aspect-[16/10] rounded-xl overflow-hidden border border-slate-200"><img src="' + img + '" class="w-full h-full object-cover"></div></div></div>';
+                    box.appendChild(el);
+                }
+                sendAdminPost('Education', { institution: inst, degree_en: dEn, degree_id: dId, campus_imgs: img });
+            } else if (type === 'organization') {
+                var rEn = (fd.get('role_en') || '').trim();
+                var rId = (fd.get('role_id') || rEn).trim();
+                var desc = (fd.get('desc_en') || '').trim();
+                orgRolesData.en.push({ label: 'Role ' + (orgRolesData.en.length + 1), title: 'Organizational Experience Details — ' + rEn, desc: desc });
+                orgRolesData.id.push({ label: 'Posisi ' + (orgRolesData.id.length + 1), title: 'Detail Pengalaman Organisasi — ' + rId, desc: desc });
+                var ul = document.getElementById('org-roles-list');
+                if (ul) {
+                    var li = document.createElement('li');
+                    li.textContent = currentLang === 'en' ? rEn : rId;
+                    ul.appendChild(li);
+                }
+                orgRoleIndex = orgRolesData.en.length - 1;
+                updateDynamicBlocks();
+                sendAdminPost('Organizations', { role_en: rEn, role_id: rId, desc_en: desc, desc_id: desc });
+            } else if (type === 'project') {
+                var pType = (fd.get('type') || 'application').trim();
+                var pTitleEn = (fd.get('title_en') || '').trim();
+                var pTitleId = (fd.get('title_id') || pTitleEn).trim();
+                var pDesc = (fd.get('desc_en') || '').trim();
+                var pTechRaw = (fd.get('tech_or_steps') || 'Excel|Power BI|PSAK').trim();
+                var pImg = normalizeDriveImg(fd.get('preview_img') || '') || 'assets/project-app.jpg';
+                var pUrl = (fd.get('action_url') || 'https://vercel.com').trim();
+                var pBox = document.getElementById('dynamic-projects-showcase-list');
+                if (pBox) {
+                    var tagsHtml = pTechRaw.split('|').filter(Boolean).map(function (t) {
+                        return '<span class="px-2 py-0.5 rounded-full bg-white/70 border border-slate-200/80 text-[9px] md:text-xs font-semibold text-navy-900">' + t.trim() + '</span>';
+                    }).join('');
+                    var pCard = document.createElement('div');
+                    pCard.className = 'glass-card rounded-2xl md:rounded-3xl p-3 md:p-6';
+                    pCard.innerHTML =
+                        '<div class="grid grid-cols-12 gap-2.5 md:gap-6 items-center">' +
+                        '<div class="col-span-6 md:col-span-7 space-y-1.5 md:space-y-2.5">' +
+                        '<h3 class="font-bold text-[11.5px] md:text-base text-navy-900">' + (currentLang === 'en' ? pTitleEn : pTitleId) + '</h3>' +
+                        '<p class="text-[9.5px] md:text-sm text-navy-900/85 leading-[1.45] md:leading-relaxed">' + pDesc + '</p>' +
+                        '<div class="flex flex-wrap gap-1 pt-0.5">' + tagsHtml + '</div>' +
+                        '</div>' +
+                        '<div class="col-span-6 md:col-span-5 space-y-2">' +
+                        '<div class="w-full h-28 md:h-44 rounded-xl md:rounded-2xl overflow-hidden border border-slate-200/80 bg-slate-100"><img src="' + pImg + '" class="w-full h-full object-cover"></div>' +
+                        '<a href="' + pUrl + '" target="_blank" rel="noopener noreferrer" class="w-full inline-flex items-center justify-center gap-1.5 bg-gradient-to-r from-navy-950 via-navy-900 to-navy-800 text-white font-semibold text-[10px] md:text-xs py-2 px-3 rounded-full shadow-sm">' +
+                        '<span>' + (currentLang === 'en' ? 'Open Link ↗' : 'Buka Tautan ↗') + '</span></a>' +
+                        '</div></div>';
+                    pBox.appendChild(pCard);
+                }
+                sendAdminPost('Projects_Showcase', {
+                    type: pType,
+                    title_en: pTitleEn,
+                    title_id: pTitleId,
+                    desc_en: pDesc,
+                    desc_id: pDesc,
+                    tech_or_steps: pTechRaw,
+                    preview_img: pImg,
+                    action_url: pUrl
+                });
+            } else if (type === 'community') {
+                var cDescEn = (fd.get('desc_en') || '').trim();
+                var cDescId = (fd.get('desc_id') || cDescEn).trim();
+                var cRawImgs = (fd.get('photos') || '').trim();
+                var cImgs = cRawImgs
+                    ? cRawImgs.split('|').map(function (u) { return normalizeDriveImg(u); }).filter(Boolean)
+                    : ['assets/pkm-1.jpg', 'assets/pkm-2.jpg', 'assets/pkm-3.jpg', 'assets/pkm-4.jpg'];
+                var cList = document.getElementById('community-programs-list');
+                if (cList) {
+                    var cImgsHtml = [0, 1, 2, 3].map(function (idx) {
+                        var src = cImgs[idx] || ('assets/pkm-' + (idx + 1) + '.jpg');
+                        return '<img src="' + src + '" alt="Community Service" class="w-full h-11 md:h-20 object-cover rounded-md md:rounded-lg border border-slate-200">';
+                    }).join('');
+                    var cItem = document.createElement('div');
+                    cItem.className = 'glass-card rounded-2xl md:rounded-3xl p-3 md:p-6';
+                    cItem.innerHTML =
+                        '<div class="grid grid-cols-12 items-center gap-2.5 md:gap-6">' +
+                        '<div class="col-span-6 glass-subcard rounded-xl md:rounded-2xl p-2.5 md:p-5">' +
+                        '<p class="text-[9.5px] md:text-sm text-navy-900/85 leading-[1.5] md:leading-relaxed">' + (currentLang === 'en' ? cDescEn : cDescId) + '</p>' +
+                        '</div>' +
+                        '<div class="col-span-6 grid grid-cols-2 gap-1 md:gap-2">' + cImgsHtml + '</div>' +
+                        '</div>';
+                    cList.appendChild(cItem);
+                }
+                sendAdminPost('Community_Programs', {
+                    desc_en: cDescEn,
+                    desc_id: cDescId,
+                    img_1: cImgs[0] || '',
+                    img_2: cImgs[1] || '',
+                    img_3: cImgs[2] || '',
+                    img_4: cImgs[3] || ''
+                });
+            } else if (type === 'publication') {
+                var lEn = (fd.get('label_en') || '').trim();
+                var lId = (fd.get('label_id') || lEn).trim();
+                var url = (fd.get('target_url') || '#').trim();
+                var grid = document.getElementById('publications-pdf-grid');
+                if (grid) {
+                    var a = document.createElement('a');
+                    a.href = url;
+                    a.target = '_blank';
+                    a.className = 'group relative bg-gradient-to-br from-[#E4EEFC] via-white to-[#DCE8FA] rounded-xl overflow-hidden border border-slate-200/90 shadow-sm hover:shadow-md transition-all flex flex-col';
+                    a.innerHTML = '<div class="pt-3.5 md:pt-5 pb-2 md:pb-3 flex items-center justify-center"><div class="w-7 h-8 md:w-9 md:h-10 rounded bg-white shadow-sm border border-slate-200 flex flex-col items-center justify-center"><span class="px-1 py-0.5 bg-red-600 text-white text-[6.5px] md:text-[8px] font-extrabold rounded-[2px]">PDF</span></div></div><div class="bg-white/95 py-1.5 md:py-2 px-1 text-center border-t border-slate-100"><span class="block text-[9px] md:text-[11px] font-bold text-navy-900 truncate">' + (currentLang === 'en' ? lEn : lId) + '</span></div>';
+                    grid.appendChild(a);
+                }
+                sendAdminPost('Publications_Media', { media_type: 'pdf', label_en: lEn, label_id: lId, target_url: url });
+            } else if (type === 'achievement') {
+                var aTitleEn = (fd.get('title_en') || '').trim();
+                var aTitleId = (fd.get('title_id') || aTitleEn).trim();
+                var aYear = (fd.get('year') || '2026').trim();
+                var aRawImgs = (fd.get('photos') || '').trim();
+                var aImgs = aRawImgs
+                    ? aRawImgs.split('|').map(function (u) { return normalizeDriveImg(u); }).filter(Boolean)
+                    : ['assets/ach-1-1.jpg', 'assets/ach-1-2.jpg', 'assets/ach-1-3.jpg', 'assets/ach-1-4.jpg'];
+                var aGrid = document.getElementById('credentials-achievements-grid');
+                if (aGrid) {
+                    var aPhotosHtml = aImgs.slice(0, 4).map(function (src, idx) {
+                        return '<img onclick="openImageModal(\'' + aTitleEn.replace(/'/g, '') + '\', this.src, \'' + aYear + '\')" src="' + src + '" onerror="handleImgFallback(this, \'Award ' + (idx + 1) + '\');" alt="Achievement Photo" class="w-full h-14 md:h-20 object-cover rounded-lg border border-slate-200 cursor-pointer hover:opacity-90">';
+                    }).join('');
+                    var aCard = document.createElement('div');
+                    aCard.className = 'space-y-2';
+                    aCard.innerHTML =
+                        '<div class="bg-blue-50/60 border-l-[3.5px] border-gold-500 rounded-r-lg px-2.5 py-1.5">' +
+                        '<h3 class="font-bold text-[11px] md:text-sm text-navy-900">' + (currentLang === 'en' ? aTitleEn : aTitleId) + '</h3>' +
+                        '</div>' +
+                        '<div class="grid grid-cols-4 gap-1.5 md:gap-2">' + aPhotosHtml + '</div>';
+                    aGrid.appendChild(aCard);
+                }
+                sendAdminPost('Credentials', {
+                    section: 'achievement',
+                    title_en: aTitleEn,
+                    title_id: aTitleId,
+                    year: aYear,
+                    photos: aImgs.join('|')
+                });
+            } else if (type === 'other_cert') {
+                var oTitle = (fd.get('title_en') || 'Additional Certificate').trim();
+                var oYear = (fd.get('year') || '2026').trim();
+                var oPhoto = normalizeDriveImg(fd.get('photo_url') || '') || 'assets/cert-other-1.jpg';
+                var oGrid = document.getElementById('credentials-other-grid');
+                if (oGrid) {
+                    var oImg = document.createElement('img');
+                    oImg.src = oPhoto;
+                    oImg.alt = oTitle;
+                    oImg.className = 'w-full aspect-[16/11] object-cover rounded-md md:rounded-lg border border-slate-200 shadow-2xs cursor-pointer hover:scale-105 transition-transform';
+                    oImg.onclick = function () { openImageModal(oTitle, oPhoto, oYear); };
+                    oImg.onerror = function () { handleImgFallback(this, oTitle); };
+                    oGrid.appendChild(oImg);
+                }
+                sendAdminPost('Credentials', {
+                    section: 'other_cert',
+                    title_en: oTitle,
+                    title_id: oTitle,
+                    year: oYear,
+                    photos: oPhoto
+                });
+            } else {
+                var title = (fd.get('title_en') || '').trim();
+                var issuer = (fd.get('issuer') || '').trim();
+                var year = (fd.get('year') || '2026').trim();
+                var photo = normalizeDriveImg(fd.get('photo_url') || '') || 'assets/cert-main-1.jpg';
+                var cGrid = document.getElementById('credentials-main-grid');
+                if (cGrid) {
+                    var card = document.createElement('div');
+                    card.className = 'group glass-subcard rounded-xl md:rounded-2xl p-2.5 md:p-4 hover:border-gold-500/70 grid grid-cols-12 items-center gap-3 transition-all cursor-pointer';
+                    card.onclick = function () { openImageModal(title, photo, issuer + ' • ' + year); };
+                    card.innerHTML = '<div class="col-span-5"><div class="w-full aspect-[16/11] rounded-lg overflow-hidden border border-slate-200 shadow-xs bg-slate-50"><img src="' + photo + '" class="w-full h-full object-cover"></div></div><div class="col-span-7 space-y-1"><h3 class="font-bold text-[11.5px] md:text-sm text-navy-900 leading-tight">' + title + '</h3><p class="text-[9.5px] md:text-xs text-navy-900/85">' + issuer + ' • ' + year + '</p></div>';
+                    cGrid.appendChild(card);
+                }
+                sendAdminPost('Credentials', { section: 'main_cert', title_en: title, title_id: title, issuer: issuer, year: year, photos: photo });
+            }
+
+            closeModal();
+            showToast('Data berhasil ditambahkan!');
+        }
+
+        function sendAdminPost(sheetName, payload) {
+            if (!APPS_SCRIPT_URL) return;
+            fetch(APPS_SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify({ pin: currentAdminPin, action: 'add_row', sheet: sheetName, payload: payload })
+            })
+            .then(function (r) { return r.json(); })
+            .then(function (res) {
+                if (res && res.status === 'success') {
+                    showToast('Tersimpan permanen ke Google Sheets (' + sheetName + ')');
+                }
+            })
+            .catch(function () {});
         }
     </script>
 </body>
