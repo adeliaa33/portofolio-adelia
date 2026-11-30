@@ -291,13 +291,22 @@
                 <div class="absolute inset-0 z-0 pointer-events-none overflow-hidden">
                     <div class="hero-sky-gradient absolute inset-0 bg-gradient-to-br from-[#D5E6FB] via-[#E8F1FD] to-[#C6DDFB]"></div>
                     
+                   <!-- Khusus Ponsel (Mobile) -->
+                    <img 
+                        src="assets/bg-header-mobile.jpg" 
+                        alt="Corporate Skyline Mobile Background" 
+                        onerror="this.style.display='none'; document.getElementById('fallback-skyline').classList.remove('hidden');"
+                        class="md:hidden absolute inset-0 w-full h-full object-cover object-bottom opacity-100"
+                    />
+                    
+                    <!-- Khusus Laptop / Desktop -->
                     <img 
                         src="assets/bg-header.png" 
-                        alt="Corporate Skyline Background" 
+                        alt="Corporate Skyline Desktop Background" 
                         onerror="this.style.display='none'; document.getElementById('fallback-skyline').classList.remove('hidden');"
-                        class="absolute inset-0 w-full h-full object-cover object-right-top opacity-100"
+                        class="hidden md:block absolute inset-0 w-full h-full object-cover object-right-top opacity-100"
                     />
-
+                    
                     <svg id="fallback-skyline" class="hidden absolute right-[-4%] top-4 w-[78%] md:w-[60%] h-[88%] opacity-75" viewBox="0 0 500 520" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMax slice">
                         <defs>
                             <linearGradient id="bldg1" x1="0" y1="0" x2="1" y2="1">
@@ -314,7 +323,7 @@
                         <polygon points="315,125 425,85 425,520 315,520" fill="url(#bldg1)"/>
                     </svg>
 
-                    <div class="hero-left-fade absolute inset-y-0 left-0 w-[55%] md:w-[58%] bg-gradient-to-r from-[#DCEAFB]/65 via-[#E8F1FD]/30 to-transparent"></div>
+                   <div class="hero-left-fade absolute inset-y-0 left-0 w-[55%] md:w-[58%] bg-gradient-to-r from-[#DCEAFB]/65 via-[#E8F1FD]/30 to-transparent"></div>
                 </div>
 
                 <!-- TOP BAR: Mobile (Logo + Theme/Lang Top-Right) & Desktop (Full Glass Navbar) -->
